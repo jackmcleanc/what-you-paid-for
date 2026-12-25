@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>What you paid for</title>
-<meta name="claude:search" content="A joke UK tax calculator. Answer a few questions about age, pay, children and bills on a brick wall background, then a blue commemorative plaque reveals what your total tax for the year bought, such as centimetres of HS2 or kilos of an armoured vehicle. It works for one person or a couple. The plaque can be shared as a picture. Below it is a worst value vote with a league table, and what else the same money could have paid for, with drawings, costs and sources. Also: taxpayer receipt, where did my tax go.">
+<meta name="claude:search" content="A joke UK tax calculator. Answer a few questions about age, pay, children and bills on a brick wall background, then a till receipt reveals what your total tax for the year bought, such as centimetres of HS2 or kilos of an armoured vehicle. It works for one person or a couple. The receipt can be shared as a picture. Below it is a worst value vote with a league table, and what else the same money could have paid for, with drawings, costs and sources. Also: taxpayer receipt, where did my tax go.">
 <link rel="artifact-thumbnail" href="preview.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><circle cx='4.5' cy='4.5' r='4' fill='%231b4b8f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><path d='M1 0h7v9L7 8 6 9 5 8 4 9 3 8 2 9 1 8z' fill='%23fdfcf6' stroke='%23a8462f' stroke-width='.5'/><path d='M2.500 2h4M2.500 4h4M2.500 6h4' stroke='%231d1d1b' stroke-width='.8'/></svg>">
 <meta name="description" content="Put in your pay and find out which bit of silly government spending you paid for.">
 <meta property="og:type" content="website"><meta property="og:title" content="What did your tax actually buy?"><meta property="og:description" content="Put in your pay and find out which bit of silly government spending you paid for."><meta property="og:image" content="preview.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11161f);--ink:light-dark(#14202f,#eef2f8);--soft:light-dark(#4b5968,#a9b6c6);--line:light-dark(#d3dae3,#2d3949);--blue:light-dark(#1b4b8f,#8fb8f5);--field:light-dark(#1b4b8f,#173a6e);--brick:light-dark(#a8462f,#5a2519);--brick2:light-dark(#9a3d28,#4e1f15);--mortar:light-dark(#d9b9a6,#2f1710)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -60,7 +60,7 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
    <label for="pp">Pension you pay in<small>% of pay</small><input id="pp" type="number" inputmode="decimal" min="0" max="100" step="any" value="5"></label>
    <label for="cig">Cigarettes<small>Packs of 20 a week</small><input id="cig" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"></label>
    <label for="oth">Other tax this year<small>£. Stamp duty, capital gains, car tax</small><input id="oth" type="number" inputmode="numeric" min="0" step="any" value="0"></label>
-   <label for="name">Name for the plaque<small>If you want one</small><input id="name" maxlength="28" autocomplete="off"></label>
+   <label for="name">Name for the receipt<small>If you want one</small><input id="name" maxlength="28" autocomplete="off"></label>
   </div></details>
   <button id="go" type="submit">Show me what I paid for</button>
  </form>
@@ -69,24 +69,26 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
 <div id="out" hidden>
 <style>
 #res{gap:20px}
-.plaque{position:relative;width:min(88%,460px);aspect-ratio:1;border-radius:50%;container-type:inline-size;color:#fff;background:radial-gradient(circle at 34% 24%,#2f68b8,#1b4b8f 46%,#153b72);box-shadow:0 0 0 7px #f4f6f9,0 0 0 11px #143465,10px 18px 0 8px #0005;animation:up .45s cubic-bezier(.2,1.3,.5,1)}
-@keyframes up{from{transform:scale(.7) rotate(-6deg);opacity:0}}
-.plaque div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 13%;line-height:1.15}
-#pn{font-size:6.6cqw;font-weight:700;max-width:74%;overflow-wrap:anywhere}.pv{font-size:6.2cqw;font-weight:600;margin-top:1.5cqw}#pn:empty{display:none}
-.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}#pi{width:17cqw;margin-bottom:1.5cqw}.nm #pi{width:12cqw;margin-bottom:.5cqw}.nm #pn{font-size:5.6cqw}.nm .pv{font-size:5.2cqw;margin-top:.5cqw}.plaque .nm #pq{font-size:12cqw;margin-block:.5cqw}.plaque .nm #pq.l{font-size:10cqw}.nm #po{font-size:5.1cqw}.nm #py{margin-top:1cqw}
-#pq{font-size:15cqw;font-weight:700;line-height:1.05;margin-block:1.5cqw}#pq.l{font-size:11.5cqw}
-#po{font-size:5.8cqw;font-weight:600;text-wrap:balance}#py{font-size:4.2cqw;margin-top:2cqw}
+.rc{position:relative;width:min(100%,300px);color:#1d1d1b;font:400 14px/1.5 "Courier Prime","Courier New",monospace;filter:drop-shadow(8px 10px 0 #0004);animation:pr .9s steps(12)}
+@keyframes pr{from{clip-path:inset(0 -20px 100% -20px)}to{clip-path:inset(0 -20px -20px -20px)}}
+.rc>div{background:#fdfcf6;padding:10px 20px 14px;text-align:center}.rc::before,.rc::after{content:"";display:block;height:8px;background:conic-gradient(from 135deg at top,#fdfcf6 90deg,#0000 0) 50%/15px 100%;margin-bottom:-1px}.rc::after{margin:-1px 0 0;background:conic-gradient(from -45deg at bottom,#fdfcf6 90deg,#0000 0) 50%/15px 100%}
+.rc hr{border:0;border-top:1.5px dashed #1d1d1b;margin:11px 0}.ln{display:flex;justify-content:space-between;gap:10px;text-align:left}.ln+.ln,#pn{overflow-wrap:anywhere}#pn:empty{display:none}
+.rt{font-size:23px;font-weight:700;line-height:1.2}#pq{font-size:50px;font-weight:700;line-height:1.1;margin-top:4px;white-space:nowrap}#po{font-size:18px;font-weight:700;line-height:1.3;margin-bottom:12px;text-wrap:balance}.tt{font-size:19px;font-weight:700}#px p{text-align:left}#bar{display:block;width:84%;margin:12px auto 0}
+.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .acts{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
-#box{border:0;border-radius:10px;padding:18px;width:min(92vw,440px);max-height:94vh;background:var(--bg);color:var(--ink)}#box::backdrop{background:#000a}#box img{display:block;width:100%;border-radius:6px}#box p{margin-top:10px;font-size:15px;color:var(--soft)}#box div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#box button,#box a{flex:1 1 140px;display:grid;place-items:center;min-height:44px;border-radius:6px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:700;text-decoration:none}#box #copy{background:#ffbf2e;border-color:#ffbf2e;color:#14202f}
+#box{border:0;border-radius:10px;padding:18px;width:min(92vw,440px);max-height:94vh;background:var(--bg);color:var(--ink)}#box::backdrop{background:#000a}#box img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:6px}#box p{margin-top:10px;font-size:15px;color:var(--soft)}#box div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#box button,#box a{flex:1 1 140px;display:grid;place-items:center;min-height:44px;border-radius:6px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:700;text-decoration:none}#box #copy{background:#ffbf2e;border-color:#ffbf2e;color:#14202f}
 .acts button{border:0;background:#fff;color:#14202f}.acts button:first-child{background:#ffbf2e}.acts .vt[aria-pressed=true]{background:#14202f;color:#fff}@media(max-width:480px){.acts{display:grid;grid-template-columns:1fr 1fr;width:min(100%,340px)}}
 #why{padding-block:22px;background:var(--field);color:#fff}#why .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}#why p{max-width:70ch;font-size:18px}#why #wn{font-size:16px;margin-top:10px}#why a{color:#fff}#why button{border:1.5px solid #fff;background:none;color:#fff}
 </style>
 <section id="res" class="wall">
  <svg class="b" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bk)"/></svg>
- <div class="plaque"><div aria-live="polite"><svg id="pi" class="ic" viewBox="0 0 48 48" aria-hidden="true"><path/></svg><span id="pn"></span><span class="pv" id="pv">This year you paid for</span><span id="pq"></span><span id="po"></span><span id="py">2026–27</span></div></div>
+ <div class="rc"><div><p class="rt">What you paid for</p><p>Tax year 2026–27</p><p>Served by: 650 MPs</p><p id="pn"></p><hr>
+  <div aria-live="polite"><p id="pq"></p><p id="po"></p></div><div class="ln"><span>1 item</span><span id="t1"></span></div><div class="ln"><span>Discount</span><span>£0.00</span></div><hr>
+  <div class="ln tt"><span>Total</span><span id="t2"></span></div><hr><div id="px"><p>Paid with:</p><div id="tx"></div><hr></div>
+  <p>No refunds or exchanges.</p><p>Please pay again next year.</p><svg id="bar" viewBox="20 0 177.7 46" fill="currentColor" aria-hidden="true"><path/></svg></div></div>
  <div class="acts"><button id="next" type="button">Swap it</button><button id="pvote" class="vt" type="button">Vote worst</button><button id="share" type="button">Share it</button><button id="edit" type="button">Change my details</button></div>
 </section>
-<dialog id="box" aria-label="Share your plaque"><img id="pic" alt=""><p id="tip">Press and hold the picture to save or send it.</p><div><button id="copy" type="button">Copy text and link</button><a id="dl" download="my-tax-plaque.png" hidden>Save picture</a><button id="shut" type="button">Close</button></div></dialog>
+<dialog id="box" aria-label="Share your receipt"><img id="pic" alt=""><p id="tip">Press and hold the picture to save or send it.</p><div><button id="copy" type="button">Copy text and link</button><a id="dl" download="my-tax-receipt.png" hidden>Save picture</a><button id="shut" type="button">Close</button></div></dialog>
 <section id="why" class="band"><div class="in"><div><p id="wt"></p><p id="wn"></p></div></div></section>
 
 <style>
@@ -118,7 +120,7 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
 <div><h3>Council tax</h3><p>Pick a band and we use the average for it where you live. A Band D bill averages £2,392 in <a href="https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027">England</a>, £2,283 in <a href="https://www.gov.wales/council-tax-levels">Wales</a> and £1,653 in <a href="https://www.gov.scot/publications/consultation-council-tax-high-value-property-bands-mansion-tax/pages/2/">Scotland</a>, before water charges. “Not sure” uses £1,868 in England, the average for all homes, and Band C in Wales and Scotland. In Northern Ireland it uses the <a href="https://www.finance-ni.gov.uk/news/ratepayers-start-receiving-bills-202627-next-week">£1,239 average rates bill</a> for 2025–26.</p></div>
 <div><h3>How much VAT we think you pay</h3><p id="vat"></p><p style="margin-top:8px">Nobody records your VAT, so we use averages. The poorest fifth of households pay £5,600 a year in VAT, fuel, alcohol and other duties, or 27% of their income after tax. The richest fifth pay £11,900, or 11%. Those are <a href="https://researchbriefings.files.parliament.uk/documents/CBP-8513/CBP-8513.pdf">Commons Library figures</a>. We slide between the two.</p></div>
 <div><h3>What you get back</h3><p>Your NHS cost is our estimate from your age: about £2,000 a year until 45, rising to £13,000 by 85. The two ends come from <a href="https://obr.uk/frs/fiscal-risks-and-sustainability-september-2024/">the OBR</a> and the shape between from <a href="https://ifs.org.uk/publications/inevitable-trade-offs-ahead-long-run-public-spending-pressures">the IFS</a>. Each child costs £2,000 for health, Child Benefit, and <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-funding-statistics/data-guidance">£8,580</a> if at state school. State Pension is £12,548. Your real use could be far higher or lower.</p></div>
-<div><h3>Defence, roads, police and the rest</h3><p>We take off £7,715 for each adult. That is the <a href="https://www.icaew.com/insights/viewpoints-on-the-news/2026/jul-2026/chart-of-the-week-tax-and-spending-by-age">average per person</a> for everything outside health, welfare and education. The items on your plaque come out of spending like this too, so there is a little overlap.</p></div>
+<div><h3>Defence, roads, police and the rest</h3><p>We take off £7,715 for each adult. That is the <a href="https://www.icaew.com/insights/viewpoints-on-the-news/2026/jul-2026/chart-of-the-week-tax-and-spending-by-age">average per person</a> for everything outside health, welfare and education. The item on your receipt comes out of spending like this too, so there is a little overlap.</p></div>
 <div><h3>What is left out</h3><p>Your children’s share of defence and roads, interest on the national debt, funded childcare and social care. On the other side, we don’t count your employer’s National Insurance or tax paid by companies.</p></div>
 <div><h3>Couples</h3><p>Income tax and National Insurance are worked out separately for each of you, then added up. We assume your partner is your age, employed and pays the same share into a pension.</p></div>
 <div><h3>Why there is no fish disco</h3><p>Hinkley Point C’s £700m of fish protection, including a £50m acoustic deterrent, is <a href="https://www.edfenergy.com/energy/nuclear-new-build-projects/hinkley-point-c/removal-hinkley-point-cs-acoustic-fish-deterrent-system">EDF’s project</a>, not a government purchase. You did not pay for it through your taxes.</p></div>
@@ -181,6 +183,8 @@ const D=[
 {k:'space',c:7.35e6/31000,f:kg,o:'of Cornwall’s failed space launch, by rocket weight',n:'A £7.35m grant helped Virgin Orbit launch satellites from Newquay. In January 2023 the <a href="https://physicsworld.com/a/first-uk-space-launch-fails-to-reach-orbit/">31-tonne rocket</a> never reached orbit and all nine satellites were lost. The company folded months later. Cornwall Council’s money for the spaceport is not counted.',p:'UK Space Agency',u:'https://www.gov.uk/government/news/uk-space-agency-confirms-735-million-funding-to-support-small-satellite-launch-from-cornwall',s:'UK Space Agency'},
 {k:'public',c:30000/168,f:dur,o:'of running The Public, an arts centre that shut after five years',n:'The council was paying £30,000 a week to keep it open when it closed in November 2013. The building cost £72m, but part of that was Lottery money, so we only count the running cost. It is now a sixth-form college.',p:'Sandwell Council',u:'https://www.birminghampost.co.uk/news/news-opinion/joe-holyoaks-opinion-public-west-6480838',s:'Birmingham Post'},
 {k:'npfit',c:9.8e9/(9*8766),f:dur,o:'of the NHS computer system that was abandoned',n:'The National Programme for IT was launched in 2002 and dismantled in 2011. Its forecast cost was £9.8bn. Some parts worked and are still used. We spread the cost over those nine years.',p:'Department of Health',u:'https://publications.parliament.uk/pa/cm201314/cmselect/cmpubacc/294/294.pdf',s:'Commons Public Accounts Committee'}];
+// The barcode on the receipt.
+let bx=20;const BAR=[...'4263233323263353236234263235233263423632324'].map((w,i)=>{const b=i%2?'':`M${bx} 0h${w}v46h-${w}z`;bx+=+w+(i%2?0:1.7);return b}).join('');
 // One line drawing per item, on a 48 by 48 grid. o() draws a circle.
 const o=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
 const ART={
@@ -223,9 +227,9 @@ space:'M24 36c7-6 9-13 8-22H16c-1 9 1 16 8 22zM16 17l-7-8V3l9 6M32 17l7-8V3l-9 6
 public:'M5 19h38v22H5zM24 4L11 19M24 4l13 15M18 25l12 10M30 25L18 35',
 npfit:'M5 5h31l7 7v31H5zM14 5v12h17V5M25 8v5M12 43V25h24v18M24 29v10M19 34h10'};
 const svg=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${ART[k]}"/></svg>`;
-// The first plaque anyone sees is one of these.
+// The first receipt anyone sees shows one of these.
 const OPEN=['mice','study','bats','helena','vw','door','rwanda','dance','scampton','north','banksy','dot','HS2','ajax','opera','yacht','covid','eat'];
-// Listed last and never on the plaque.
+// Listed last and never on the receipt.
 const LAST='mound';
 function band(t,b){let x=0,lo=0;for(const [hi,r] of b){x+=Math.max(0,Math.min(t,hi)-lo)*r;lo=hi}return x}
 // NHS cost by age: OBR end points, IFS ratios between
@@ -254,6 +258,7 @@ let ord=D.map((_,i)=>i),lim=9,cur=0,shown=false,R=null,pot=0;
 const v=i=>Math.max(0,parseFloat($(i).value)||0);
 const get=x=>{const n=pot/x.c;return{q:x.f(n),o:x.i&&x.f(n)==='1'?n>=1&&x.i1||x.i:x.one&&n>=1?x.one:x.o}};
 const nice=x=>{const n=pot/x.c;return x.k!==LAST&&(OPEN.includes(x.k)&&(x.k!=='vw'||n>=.25)||n>=(x.f===pct?.01:x.f===len?.01:x.f===dur||x.f===hrs?.05:1))};
+const fit=(t,w,z)=>Math.min(z,Math.floor(w/(t.length*.605))); // biggest type that keeps t on one line
 const who=()=>$('name').value.trim();
 function fields(){
  const k=+$('kids').value,s=$('sch'),old=s.options.length?+s.value:k;$('schl').hidden=!k;
@@ -268,12 +273,16 @@ function work(){
  const age=v('age');R=calc({age,pay:$('who').value==='2'?[v('sal'),v('sal2')]:[v('sal')],self:$('job').value==='s',scot:$('loc').value==='s',kids:+$('kids').value,sch:+$('sch').value||0,pen:age>=66&&$('pen').checked,ct:ctax(),ben:v('ben'),pp:Math.min(100,v('pp')),cig:v('cig'),oth:v('oth')});
  pot=R.tax}
 function draw(){
- const none=pot<1,g=none?{q:'nothing',o:'at all'}:get(D[cur]);$('pi').style.display=none?'none':'';$('pi').firstElementChild.setAttribute('d',ART[D[cur].k]);$('pvote').dataset.v=D[cur].k;$('next').hidden=$('pvote').hidden=$('share').hidden=$('else').hidden=$('wn').hidden=none;$('pn').textContent=who();$('pn').parentNode.className=who()?'nm':'';const us=R.n>1?'your household':'you';$('pv').textContent=(who()?'this':'This')+` year ${us} paid for`;$('pq').textContent=g.q;$('pq').className=g.q.length>6?'l':'';$('po').textContent=g.o;
- $('wt').textContent=none?'On these numbers you pay no tax this year, so there is nothing to put on the plaque.':`Based on all ${gbp(R.tax)} of tax ${us} ${R.n>1?'pays':'pay'} this year, including council tax and an estimate for VAT.`;
+ const none=pot<1,g=none?{q:'nothing',o:'at all'}:get(D[cur]),us=R.n>1?'your household':'you',pen=n=>Math.round(n*100)/100,p=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const paid=[['Income tax',R.it],['National Insurance',R.ni],[$('loc').value==='n'?'Rates':'Council tax',R.c],['VAT etc. (estimate)',R.vat],['Cigarettes',R.fag],['Other tax',R.oth]].map(([a,b])=>[a,pen(b)]).filter(x=>x[1]>0);
+ $('pvote').dataset.v=D[cur].k;$('next').hidden=$('pvote').hidden=$('share').hidden=$('else').hidden=$('wn').hidden=$('px').hidden=none;$('wt').hidden=!none;
+ $('pn').textContent=who()?'Customer: '+who():R.n>1?'Customer: your household':'';$('pq').textContent=g.q;$('pq').style.fontSize=fit(g.q,246,50)+'px';$('po').textContent=g.o;$('bar').firstElementChild.setAttribute('d',BAR);
+ $('t1').textContent=$('t2').textContent=p(none?0:pen(paid.reduce((a,x)=>a+x[1],0)));$('tx').innerHTML=paid.map(([a,b])=>`<div class="ln"><span>${a}</span><span>${p(b)}</span></div>`).join('');
+ $('wt').textContent='On these numbers you pay no tax this year, so there is nothing to put on the receipt.';
  $('ll').textContent=`Your ${gbp(pot)} of tax would also have covered any one of these. All were bought with UK public money.`;
  const all=ord.filter(i=>i!==cur).sort((a,b)=>nice(D[b])-nice(D[a]));$('moreb').hidden=all.length<=lim;$('moreb').textContent=`Show ${Math.min(9,all.length-lim)} more`;
  $('vat').textContent=`${R.n>1?'Your household':'You'} should have about ${gbp(R.d)} left after income tax, National Insurance and council tax. We assume ${R.d?sig(R.vat/R.d*100):0}% of that goes on VAT and duties, which is ${gbp(R.vat)}.`;
- $('list').innerHTML=all.slice(0,lim).map(i=>{const x=D[i],g=get(x);return`<article class="it">${svg(x.k)}<div><strong>${g.q}</strong><h3>${g.o}</h3><div class="rw"><details><summary>Cost and source</summary><p>${x.n}</p><p>Paid by: ${x.p}. <a href="${x.u}">${x.s}</a></p>${x.k===LAST?'':`<button type="button" data-i="${i}">Put it on my plaque</button>`}</details><button type="button" class="vt" data-v="${x.k}">Vote worst</button></div></div></article>`}).join('');tally();
+ $('list').innerHTML=all.slice(0,lim).map(i=>{const x=D[i],g=get(x);return`<article class="it">${svg(x.k)}<div><strong>${g.q}</strong><h3>${g.o}</h3><div class="rw"><details><summary>Cost and source</summary><p>${x.n}</p><p>Paid by: ${x.p}. <a href="${x.u}">${x.s}</a></p>${x.k===LAST?'':`<button type="button" data-i="${i}">Put it on my receipt</button>`}</details><button type="button" class="vt" data-v="${x.k}">Vote worst</button></div></div></article>`}).join('');tally();
  const x=D[cur];$('wn').innerHTML=`${x.n} Paid by: ${x.p}. <a href="${x.u}">${x.s}</a>`;
  $('net').textContent=gbp(R.net);
  $('nt').innerHTML=R.net>0?'Your net contribution: tax you pay, minus the NHS, schooling, pension and benefits you get, and your share of defence, roads and the rest.':'Your net contribution. You get more than you put in. So do <a href="https://ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/theeffectsoftaxesandbenefitsonhouseholdincome/financialyearending2025">54.2% of people</a>, counted by household, even before defence and roads.';
@@ -307,22 +316,24 @@ $('moreb').onclick=()=>{lim+=9;draw();save()};
 // On its own web address the page shares its own link. Inside claude.ai it shares the artifact link.
 const LINK=window.top===window&&location.protocol==='https:'?location.origin+location.pathname:'https://claude.ai/artifact/VGZxX4b3ap3vcHMoyEdHXB';
 const said=()=>{const g=get(D[cur]);return`This year ${R.n>1?'our household':'I'} paid for ${g.q} ${g.o}. What did your tax buy?`};
+// The shared picture leaves out the amounts, because they would give away what someone earns.
 async function paint(){
- await document.fonts?.load('700 60px Cabin').catch(()=>{});
- const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=c.height=1080;
- x.fillStyle='#d9b9a6';x.fillRect(0,0,W,W);
- for(let r=0;r<20;r++)for(let i=-1;i<12;i++){x.fillStyle=r%2?'#9a3d28':'#a8462f';x.fillRect(i*92+(r%2?46:0)+2,r*56+2,88,52)}
- const X=540,Y=500,r=440;x.save();x.shadowColor='#0007';x.shadowBlur=30;x.shadowOffsetX=14;x.shadowOffsetY=22;x.fillStyle='#143465';x.beginPath();x.arc(X,Y,r+22,0,7);x.fill();x.restore();
- x.fillStyle='#f4f6f9';x.beginPath();x.arc(X,Y,r+14,0,7);x.fill();
- const g=x.createRadialGradient(400,280,20,X,Y,r);g.addColorStop(0,'#2f68b8');g.addColorStop(.5,'#1b4b8f');g.addColorStop(1,'#153b72');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();
- const L=[{z:128,p:1}],add=(t,z,w,m)=>{if(!t)return;x.font=`${w} ${z}px Cabin,"Gill Sans",Calibri,sans-serif`;let l='';const o=[];for(const k of t.split(' ')){if(l&&x.measureText(l+' '+k).width>m){o.push(l);l=k}else l=l?l+' '+k:k}o.push(l);o.forEach(t=>L.push({t,z,w}))};
- add($('pn').textContent,50,700,600);add($('pv').textContent,46,600,640);add($('pq').textContent,$('pq').className?96:124,700,800);add($('po').textContent,48,600,690);add('2026–27',34,400,500);
- let y=Y-L.reduce((a,l)=>a+l.z*1.18,0)/2;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
- for(const l of L){if(l.p){x.save();x.translate(X-72,y);x.scale(3,3);x.strokeStyle='#fff';x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(ART[D[cur].k]));x.restore();y+=l.z*1.18+8;continue}x.font=`${l.w} ${l.z}px Cabin,"Gill Sans",Calibri,sans-serif`;x.fillText(l.t,X,y+l.z*.59);y+=l.z*1.18}
- x.fillStyle='#14202f';x.fillRect(0,992,W,88);x.fillStyle='#fff';x.font='700 44px Cabin,"Gill Sans",Calibri,sans-serif';x.fillText('What did your tax actually buy?',X,1037);
+ await Promise.all(['400 40px "Courier Prime"','700 40px "Courier Prime"','700 44px Cabin'].map(f=>document.fonts?.load(f).catch(()=>{})));
+ const c=document.createElement('canvas'),x=c.getContext('2d'),W=1080,P=780,l=(W-P)/2,M=90,ft=(z,w)=>`${w} ${z}px "Courier Prime","Courier New",monospace`,rows=[];
+ const add=(t,z,w=400)=>{x.font=ft(z,w);let s='';for(const k of t.split(' ')){if(s&&x.measureText(s+' '+k).width>P-M){rows.push({t:s,z,w});s=k}else s=s?s+' '+k:k}rows.push({t:s,z,w})},hr=()=>rows.push({hr:1,z:44}),two=(t,b,w=400,z=40)=>rows.push({t,b,z,w}),q=$('pq').textContent;
+ add('What you paid for',64,700);add('Tax year 2026–27',38);add('Served by: 650 MPs',38);if($('pn').textContent)add($('pn').textContent,38);hr();
+ rows.push({t:q,z:fit(q,P-M,138),w:700});add($('po').textContent,50,700);hr();two('Discount','None');two('Total','Paid in full',700,48);hr();add('No refunds or exchanges.',38);add('Please pay again next year.',38);rows.push({bar:1,z:120});
+ const h=r=>r.z*1.32,top=70,H=rows.reduce((a,r)=>a+h(r),70),B=top+H,T=B+80;c.width=W;c.height=T+88;
+ x.fillStyle='#d9b9a6';x.fillRect(0,0,W,T);
+ for(let r=0;r*56<T;r++)for(let i=-1;i<12;i++){x.fillStyle=r%2?'#9a3d28':'#a8462f';x.fillRect(i*92+(r%2?46:0)+2,r*56+2,88,52)}
+ const paper=()=>{x.beginPath();x.moveTo(l,top);for(let i=0;i<26;i++)x.lineTo(l+i*30+15,top-18),x.lineTo(l+i*30+30,top);x.lineTo(l+P,B);for(let i=26;i>0;i--)x.lineTo(l+i*30-15,B+18),x.lineTo(l+i*30-30,B);x.closePath();x.fill()};
+ x.fillStyle='#0004';x.save();x.translate(18,24);paper();x.restore();x.fillStyle='#fdfcf6';paper();
+ x.fillStyle=x.strokeStyle='#1d1d1b';x.textBaseline='middle';let y=top+28;
+ for(const r of rows){const m=y+h(r)/2;if(r.hr){x.lineWidth=4;x.setLineDash([12,9]);x.beginPath();x.moveTo(l+M/2,m);x.lineTo(l+P-M/2,m);x.stroke()}else if(r.bar){x.save();x.translate(W/2-108.85*3.2,y+24);x.scale(3.2,2.6);x.fill(new Path2D(BAR));x.restore()}else{x.font=ft(r.z,r.w);x.textAlign=r.b?'left':'center';x.fillText(r.t,r.b?l+M/2:W/2,m);if(r.b){x.textAlign='right';x.fillText(r.b,l+P-M/2,m)}}y+=h(r)}
+ x.fillStyle='#14202f';x.fillRect(0,T,W,88);x.fillStyle='#fff';x.textAlign='center';x.font='700 44px Cabin,"Gill Sans",Calibri,sans-serif';x.fillText('What did your tax actually buy?',W/2,T+45);
  return new Promise(k=>c.toBlob(k,'image/png'))}
 let pic='';
-$('share').onclick=async()=>{const b=await paint(),f=new File([b],'my-tax-plaque.png',{type:'image/png'});
+$('share').onclick=async()=>{const b=await paint(),f=new File([b],'my-tax-receipt.png',{type:'image/png'});
  if(window.top===window&&navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({files:[f],text:said()+' '+LINK});return}catch(e){if(e.name==='AbortError')return}
  URL.revokeObjectURL(pic);pic=URL.createObjectURL(b);$('pic').src=pic;$('pic').alt=said();$('dl').href=pic;$('dl').hidden=window.top!==window;
  $('tip').textContent=matchMedia('(pointer:coarse)').matches?'Press and hold the picture to save or send it.':'Right-click the picture to save or copy it.';$('copy').textContent='Copy text and link';$('box').showModal()};
