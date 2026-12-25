@@ -82,7 +82,7 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
 </style>
 <section id="res" class="wall">
  <svg class="b" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bk)"/></svg>
- <div class="rc"><div><p class="rt">What you paid for</p><p>Tax year 2026–27</p><p>Served by: 650 MPs</p><p id="pn"></p><hr>
+ <div class="rc"><div><p class="rt">What you paid for</p><p>in 2026</p><p>Served by: 650 MPs</p><p id="pn"></p><hr>
   <div aria-live="polite"><p id="pq"></p><p id="po"></p></div><div class="ln"><span>1 item</span><span id="t1"></span></div><div class="ln"><span>Discount</span><span>£0.00</span></div><hr>
   <div class="ln tt"><span>Total</span><span id="t2"></span></div><hr><div id="px"><p>Paid with:</p><div id="tx"></div><hr></div>
   <p>No refunds or exchanges.</p><p>Please pay again next year.</p><svg id="bar" viewBox="20 0 177.7 46" fill="currentColor" aria-hidden="true"><path/></svg></div></div>
@@ -321,7 +321,7 @@ async function paint(){
  await Promise.all(['400 40px "Courier Prime"','700 40px "Courier Prime"','700 44px Cabin'].map(f=>document.fonts?.load(f).catch(()=>{})));
  const c=document.createElement('canvas'),x=c.getContext('2d'),W=1080,P=780,l=(W-P)/2,M=90,ft=(z,w)=>`${w} ${z}px "Courier Prime","Courier New",monospace`,rows=[];
  const add=(t,z,w=400)=>{x.font=ft(z,w);let s='';for(const k of t.split(' ')){if(s&&x.measureText(s+' '+k).width>P-M){rows.push({t:s,z,w});s=k}else s=s?s+' '+k:k}rows.push({t:s,z,w})},hr=()=>rows.push({hr:1,z:44}),two=(t,b,w=400,z=40)=>rows.push({t,b,z,w}),q=$('pq').textContent;
- add('What you paid for',64,700);add('Tax year 2026–27',38);add('Served by: 650 MPs',38);if($('pn').textContent)add($('pn').textContent,38);hr();
+ add('What you paid for',64,700);add('in 2026',38);add('Served by: 650 MPs',38);if($('pn').textContent)add($('pn').textContent,38);hr();
  rows.push({t:q,z:fit(q,P-M,138),w:700});add($('po').textContent,50,700);hr();two('Discount','None');two('Total','Paid in full',700,48);hr();add('No refunds or exchanges.',38);add('Please pay again next year.',38);rows.push({bar:1,z:120});
  const h=r=>r.z*1.32,top=70,H=rows.reduce((a,r)=>a+h(r),70),B=top+H,T=B+80;c.width=W;c.height=T+88;
  x.fillStyle='#d9b9a6';x.fillRect(0,0,W,T);
