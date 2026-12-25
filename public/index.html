@@ -228,9 +228,9 @@ public:'M5 19h38v22H5zM24 4L11 19M24 4l13 15M18 25l12 10M30 25L18 35',
 npfit:'M5 5h31l7 7v31H5zM14 5v12h17V5M25 8v5M12 43V25h24v18M24 29v10M19 34h10'};
 const svg=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${ART[k]}"/></svg>`;
 // The first receipt anyone sees shows one of these.
-const OPEN=['mice','study','bats','helena','vw','door','rwanda','dance','scampton','north','banksy','dot','HS2','ajax','opera','yacht','covid','eat'];
+const OPEN=['mice','study','bats','helena','vw','door','rwanda','dance','scampton','north','banksy','dot','HS2','ajax','opera','covid','eat'];
 // Listed last and never on the receipt.
-const LAST='mound';
+const LAST='mound',LATE=['yacht',LAST]; // LATE never makes the first nine
 function band(t,b){let x=0,lo=0;for(const [hi,r] of b){x+=Math.max(0,Math.min(t,hi)-lo)*r;lo=hi}return x}
 // NHS cost by age: OBR end points, IFS ratios between
 const H=[[45,2000],[65,4000],[70,6000],[85,13000]];
@@ -292,7 +292,7 @@ function show(on){shown=on;$('ask').hidden=on;$('out').hidden=!on;if(on)draw();s
 function save(){window.claude?.hot?.snapshot(()=>({f:Object.fromEntries(F.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value])),t:$('sch').dataset.t||'',cur,shown,ord,lim}))}
 $('f').addEventListener('input',e=>{if(e.target.id==='sch')e.target.dataset.t=1;fields();save()});
 $('more').addEventListener('invalid',()=>$('more').open=true,true);
-$('f').addEventListener('submit',e=>{e.preventDefault();work();cur=-1;lim=9;for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}ord=[0,...ord.filter(i=>i&&D[i].k!==LAST),D.findIndex(x=>x.k===LAST)];const a=OPEN.map(k=>D.findIndex(x=>x.k===k)).filter(i=>nice(D[i]));a.length?cur=a[Math.floor(Math.random()*a.length)]:pick();show(true);scrollTo(0,0)});
+$('f').addEventListener('submit',e=>{e.preventDefault();work();cur=-1;lim=9;for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}ord=[0,...ord.filter(i=>i&&!LATE.includes(D[i].k)),...LATE.map(k=>D.findIndex(x=>x.k===k))];const a=OPEN.map(k=>D.findIndex(x=>x.k===k)).filter(i=>nice(D[i]));a.length?cur=a[Math.floor(Math.random()*a.length)]:pick();show(true);scrollTo(0,0)});
 $('edit').onclick=()=>{show(false);scrollTo(0,0)};
 $('next').onclick=()=>{pick();draw();save()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v)return;cur=+b.dataset.i;draw();save();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
