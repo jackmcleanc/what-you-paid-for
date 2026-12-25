@@ -1,0 +1,6 @@
+{
+  "name": "what-you-paid-for",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "what-you-paid-for", "database_id": "cf6bde11-da9e-4433-a17f-64c348c53fc6", "migrations_dir": "migrations" }]
+}

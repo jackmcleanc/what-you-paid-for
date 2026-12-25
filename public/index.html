@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>What you paid for</title>
+<meta name="claude:search" content="A joke UK tax calculator. Answer a few questions about age, pay, children and bills on a brick wall background, then a blue commemorative plaque reveals what your total tax for the year bought, such as centimetres of HS2 or kilos of an armoured vehicle. It works for one person or a couple. The plaque can be shared as a picture. Below it is a worst value vote with a league table, and what else the same money could have paid for, with drawings, costs and sources. Also: taxpayer receipt, where did my tax go.">
+<link rel="artifact-thumbnail" href="preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><circle cx='4.5' cy='4.5' r='4' fill='%231b4b8f'/></svg>">
+<meta name="description" content="Put in your pay and find out which bit of silly government spending you paid for.">
+<meta property="og:type" content="website"><meta property="og:title" content="What did your tax actually buy?"><meta property="og:description" content="Put in your pay and find out which bit of silly government spending you paid for."><meta property="og:image" content="preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161f);--ink:light-dark(#14202f,#eef2f8);--soft:light-dark(#4b5968,#a9b6c6);--line:light-dark(#d3dae3,#2d3949);--blue:light-dark(#1b4b8f,#8fb8f5);--field:light-dark(#1b4b8f,#173a6e);--brick:light-dark(#a8462f,#5a2519);--brick2:light-dark(#9a3d28,#4e1f15);--mortar:light-dark(#d9b9a6,#2f1710)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Cabin,"Gill Sans",Calibri,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.05;text-wrap:balance}h2{font-size:clamp(28px,4vw,40px)}
+a{color:var(--blue)}.in{max-width:1180px;margin:auto}.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:6px}
+button{cursor:pointer;font-weight:700;padding:8px 16px}summary{cursor:pointer}
+:focus-visible{outline:3px solid #ffbf2e;outline-offset:2px}[hidden]{display:none!important}
+.wall{position:relative;display:grid;justify-items:center;align-content:center;padding:clamp(20px,4vw,56px) 16px;background:var(--mortar);overflow:hidden}
+.wall svg.b{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="bk" width="92" height="56" patternUnits="userSpaceOnUse"><g fill="var(--brick)"><rect x="2" y="2" width="88" height="24"/><rect x="-44" y="30" width="88" height="24" fill="var(--brick2)"/><rect x="48" y="30" width="88" height="24" fill="var(--brick2)"/></g></pattern></defs></svg><main>
+
+<style>
+#ask{min-height:100vh}
+.card{position:relative;width:min(100%,640px);background:var(--bg);border-radius:10px;padding:clamp(20px,4vw,40px);box-shadow:8px 12px 0 #0005}
+#as{font-size:15px;margin-top:18px}.card h1{font-size:clamp(34px,5vw,50px)}.card>p{color:var(--soft);margin-top:10px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+label{font-weight:600;display:grid;gap:5px;align-content:end;line-height:1.3}label small{font-size:14px;font-weight:400;color:var(--soft)}
+label input,label select{width:100%;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);padding:8px 11px}
+.w{grid-column:1/-1}.hint{font-size:14px;color:var(--soft);margin-top:-8px}.ck{display:flex;align-items:center;gap:11px;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#1b4b8f}
+.card details{margin-top:4px;border-bottom:1px solid var(--line);padding:4px 0}.card summary{font-weight:700;color:var(--blue);padding:10px 0;min-height:44px}.card details .g{margin:4px 0 18px}
+#go{width:100%;margin-top:22px;border:0;background:#ffbf2e;color:#14202f;font-size:19px;min-height:54px}
+@media(max-width:420px){.g{gap:14px 12px}}
+</style>
+<section id="ask" class="wall">
+ <svg class="b" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bk)"/></svg>
+ <form id="f" class="card">
+  <h1>What did your tax actually buy?</h1>
+  <p>Four quick questions. We’ll work out how much tax you pay, then find something the government spent it on.</p>
+  <div class="g">
+   <label for="sal">Your pay before tax<small>£ a year</small><input id="sal" type="number" inputmode="numeric" min="0" max="100000000" step="any" required placeholder="e.g. 32000"></label>
+   <label for="age">Your age<small>For your NHS cost</small><input id="age" type="number" inputmode="numeric" min="16" max="110" required placeholder="e.g. 35"></label>
+   <label for="who">Who pays the bills?<select id="who" required><option value="">Choose one</option><option value="1">Just me</option><option value="2">Me and my partner</option></select></label>
+   <label for="ctb"><span id="ctn">Council tax band</span><select id="ctb"></select></label>
+   <label for="sal2" id="sal2l" hidden>Partner’s pay before tax<small>£ a year, 0 if none</small><input id="sal2" type="number" inputmode="numeric" min="0" max="100000000" step="any" placeholder="e.g. 28000"></label>
+   <label for="ct" id="ctl" hidden>Your bill<small>£ a year for your home</small><input id="ct" type="number" inputmode="numeric" min="0" step="any" placeholder="e.g. 1868"></label>
+   <label class="ck w" for="one" id="onel" hidden><input id="one" type="checkbox">I get 25% off for living alone</label>
+   <label class="ck w" for="pen" id="penl" hidden><input id="pen" type="checkbox" checked><span id="pent">I get the full new State Pension</span></label>
+  </div>
+  <p id="as"></p>
+  <details id="more"><summary>Change any of that</summary><div class="g">
+   <label for="loc">Where you live<select id="loc"><option value="e">England</option><option value="s">Scotland</option><option value="w">Wales</option><option value="n">Northern Ireland</option></select></label>
+   <label for="job">How you’re paid<select id="job"><option value="e">Employed</option><option value="s">Self-employed</option></select></label>
+   <label for="kids">Children at home<select id="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label for="sch" id="schl" hidden>How many at state school?<select id="sch"></select></label>
+   <label for="ben">Benefits you get<small>£ a year. Leave out State Pension and Child Benefit</small><input id="ben" type="number" inputmode="numeric" min="0" step="any" value="0"></label>
+   <label for="pp">Pension you pay in<small>% of pay</small><input id="pp" type="number" inputmode="decimal" min="0" max="100" step="any" value="5"></label>
+   <label for="cig">Cigarettes<small>Packs of 20 a week</small><input id="cig" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"></label>
+   <label for="oth">Other tax this year<small>£. Stamp duty, capital gains, car tax</small><input id="oth" type="number" inputmode="numeric" min="0" step="any" value="0"></label>
+   <label for="name">Name for the plaque<small>If you want one</small><input id="name" maxlength="28" autocomplete="off"></label>
+  </div></details>
+  <button id="go" type="submit">Show me what I paid for</button>
+ </form>
+</section>
+
+<div id="out" hidden>
+<style>
+#res{gap:20px}
+.plaque{position:relative;width:min(88%,460px);aspect-ratio:1;border-radius:50%;container-type:inline-size;color:#fff;background:radial-gradient(circle at 34% 24%,#2f68b8,#1b4b8f 46%,#153b72);box-shadow:0 0 0 7px #f4f6f9,0 0 0 11px #143465,10px 18px 0 8px #0005;animation:up .45s cubic-bezier(.2,1.3,.5,1)}
+@keyframes up{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+.plaque div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 13%;line-height:1.15}
+#pn{font-size:6.6cqw;font-weight:700;max-width:74%;overflow-wrap:anywhere}.pv{font-size:6.2cqw;font-weight:600;margin-top:1.5cqw}#pn:empty{display:none}
+.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}#pi{width:17cqw;margin-bottom:1.5cqw}.nm #pi{width:12cqw;margin-bottom:.5cqw}.nm #pn{font-size:5.6cqw}.nm .pv{font-size:5.2cqw;margin-top:.5cqw}.plaque .nm #pq{font-size:12cqw;margin-block:.5cqw}.plaque .nm #pq.l{font-size:10cqw}.nm #po{font-size:5.1cqw}.nm #py{margin-top:1cqw}
+#pq{font-size:15cqw;font-weight:700;line-height:1.05;margin-block:1.5cqw}#pq.l{font-size:11.5cqw}
+#po{font-size:5.8cqw;font-weight:600;text-wrap:balance}#py{font-size:4.2cqw;margin-top:2cqw}
+.acts{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#box{border:0;border-radius:10px;padding:18px;width:min(92vw,440px);max-height:94vh;background:var(--bg);color:var(--ink)}#box::backdrop{background:#000a}#box img{display:block;width:100%;border-radius:6px}#box p{margin-top:10px;font-size:15px;color:var(--soft)}#box div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#box button,#box a{flex:1 1 140px;display:grid;place-items:center;min-height:44px;border-radius:6px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:700;text-decoration:none}#box #copy{background:#ffbf2e;border-color:#ffbf2e;color:#14202f}
+.acts button{border:0;background:#fff;color:#14202f}.acts button:first-child{background:#ffbf2e}.acts .vt[aria-pressed=true]{background:#14202f;color:#fff}@media(max-width:480px){.acts{display:grid;grid-template-columns:1fr 1fr;width:min(100%,340px)}}
+#why{padding-block:22px;background:var(--field);color:#fff}#why .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}#why p{max-width:70ch;font-size:18px}#why #wn{font-size:16px;margin-top:10px}#why a{color:#fff}#why button{border:1.5px solid #fff;background:none;color:#fff}
+</style>
+<section id="res" class="wall">
+ <svg class="b" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bk)"/></svg>
+ <div class="plaque"><div aria-live="polite"><svg id="pi" class="ic" viewBox="0 0 48 48" aria-hidden="true"><path/></svg><span id="pn"></span><span class="pv" id="pv">This year you paid for</span><span id="pq"></span><span id="po"></span><span id="py">2026–27</span></div></div>
+ <div class="acts"><button id="next" type="button">Swap it</button><button id="pvote" class="vt" type="button">Vote worst</button><button id="share" type="button">Share it</button><button id="edit" type="button">Change my details</button></div>
+</section>
+<dialog id="box" aria-label="Share your plaque"><img id="pic" alt=""><p id="tip">Press and hold the picture to save or send it.</p><div><button id="copy" type="button">Copy text and link</button><a id="dl" download="my-tax-plaque.png" hidden>Save picture</a><button id="shut" type="button">Close</button></div></dialog>
+<section id="why" class="band"><div class="in"><div><p id="wt"></p><p id="wn"></p></div></div></section>
+
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 44px;margin-top:24px}
+.it{border-top:2px solid var(--ink);padding:14px 0 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px}.it>.ic{width:56px;color:var(--blue)}.rw{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start;justify-content:space-between}.rw details{flex:1 1 118px}.rw .vt{min-width:104px;padding-inline:10px}.rw summary{white-space:nowrap}.rw details[open]{flex-basis:100%}
+.it strong{display:block;font-size:36px;line-height:1.05;color:var(--blue)}.it h3{font-size:19px;line-height:1.25;margin-top:4px}
+.it p{font-size:16px;color:var(--soft);margin-top:6px}.it summary{padding:9px 0;color:var(--soft)}
+.it button{margin-top:6px;border:1.5px solid var(--blue);background:none;color:var(--blue)}.it .vt[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#lg ol{list-style:none;margin:22px 0 0;padding:0;max-width:860px}#lg li{display:grid;grid-template-columns:1.6em 34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}#lg .ic{width:34px;color:var(--blue)}#lg b{font-variant-numeric:tabular-nums}#lg i{grid-column:3/-1;height:7px;border-radius:2px;background:var(--blue);width:var(--w)}
+#moreb{display:block;margin:22px auto 0;border:0;background:#ffbf2e;color:#14202f;min-width:220px}
+#lg{border-top:1px solid var(--line)}
+.lead{color:var(--soft);margin-top:10px;max-width:64ch}
+</style>
+<section class="band" id="else"><div class="in"><h2>What else you could have paid for</h2><p class="lead" id="ll"></p><div id="list"></div><button id="moreb" type="button">Show more</button></div></section>
+<section class="band" id="lg"><div class="in"><h2>Worst value league table</h2><p class="lead" id="lt"></p><ol id="lo"></ol></div></section>
+
+<style>
+.sum{background:var(--field);color:#fff}.sum .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:center}
+#net{font-size:clamp(48px,8vw,84px);font-weight:700;line-height:1;margin:12px 0}.sum a{color:#fff}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:8px 0}.r b{font-variant-numeric:tabular-nums}
+.r i{grid-column:1/-1;height:9px;background:#ffffff2b;border-radius:2px}.r i::before{content:"";display:block;height:100%;width:var(--w);background:#fff;border-radius:2px}.r.m i::before{background:#ffbf2e}
+@media(max-width:820px){.sum .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sum band"><div class="in"><div><h2>And after what you get back?</h2><p id="net"></p><p id="nt"></p></div><div id="rows"></div></div></section>
+
+<style>.how .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 56px}.how details{max-width:1180px;margin:auto}.how summary{padding:6px 0;list-style-position:inside}.how h2{display:inline}.how .in{margin-top:24px}.how h3{font-size:20px;margin-bottom:6px}.how p{max-width:66ch}</style>
+<section class="how band"><details><summary><h2>How the sums work</h2></summary><div class="in">
+<div><h3>Tax you pay</h3><p>Income tax and National Insurance use <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027">2026–27 rates</a>, or <a href="https://www.gov.uk/self-employed-national-insurance-rates/payment-dates">self-employed rates</a> if you chose that. We assume you pay 5% into a pension unless you change it. Each pack of cigarettes adds about £13.35, which is <a href="https://www.gov.uk/tobacco-products-duty">the duty</a> plus VAT on a £16.50 pack.</p></div>
+<div><h3>Council tax</h3><p>Pick a band and we use the average for it where you live. A Band D bill averages £2,392 in <a href="https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027">England</a>, £2,283 in <a href="https://www.gov.wales/council-tax-levels">Wales</a> and £1,653 in <a href="https://www.gov.scot/publications/consultation-council-tax-high-value-property-bands-mansion-tax/pages/2/">Scotland</a>, before water charges. “Not sure” uses £1,868 in England, the average for all homes, and Band C in Wales and Scotland. In Northern Ireland it uses the <a href="https://www.finance-ni.gov.uk/news/ratepayers-start-receiving-bills-202627-next-week">£1,239 average rates bill</a> for 2025–26.</p></div>
+<div><h3>How much VAT we think you pay</h3><p id="vat"></p><p style="margin-top:8px">Nobody records your VAT, so we use averages. The poorest fifth of households pay £5,600 a year in VAT, fuel, alcohol and other duties, or 27% of their income after tax. The richest fifth pay £11,900, or 11%. Those are <a href="https://researchbriefings.files.parliament.uk/documents/CBP-8513/CBP-8513.pdf">Commons Library figures</a>. We slide between the two.</p></div>
+<div><h3>What you get back</h3><p>Your NHS cost is our estimate from your age: about £2,000 a year until 45, rising to £13,000 by 85. The two ends come from <a href="https://obr.uk/frs/fiscal-risks-and-sustainability-september-2024/">the OBR</a> and the shape between from <a href="https://ifs.org.uk/publications/inevitable-trade-offs-ahead-long-run-public-spending-pressures">the IFS</a>. Each child costs £2,000 for health, Child Benefit, and <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-funding-statistics/data-guidance">£8,580</a> if at state school. State Pension is £12,548. Your real use could be far higher or lower.</p></div>
+<div><h3>Defence, roads, police and the rest</h3><p>We take off £7,715 for each adult. That is the <a href="https://www.icaew.com/insights/viewpoints-on-the-news/2026/jul-2026/chart-of-the-week-tax-and-spending-by-age">average per person</a> for everything outside health, welfare and education. The items on your plaque come out of spending like this too, so there is a little overlap.</p></div>
+<div><h3>What is left out</h3><p>Your children’s share of defence and roads, interest on the national debt, funded childcare and social care. On the other side, we don’t count your employer’s National Insurance or tax paid by companies.</p></div>
+<div><h3>Couples</h3><p>Income tax and National Insurance are worked out separately for each of you, then added up. We assume your partner is your age, employed and pays the same share into a pension.</p></div>
+<div><h3>Why there is no fish disco</h3><p>Hinkley Point C’s £700m of fish protection, including a £50m acoustic deterrent, is <a href="https://www.edfenergy.com/energy/nuclear-new-build-projects/hinkley-point-c/removal-hinkley-point-cs-acoustic-fish-deterrent-system">EDF’s project</a>, not a government purchase. You did not pay for it through your taxes.</p></div>
+</div></details></section>
+</div></main>
+<style>footer{padding:18px max(5vw,16px) 26px;font-size:13px;line-height:1.5;color:var(--soft);text-align:center}footer p{max-width:76ch;margin:auto}</style>
+<footer><p>A joke with real numbers. Not a government site. None of your personal data is sent or saved anywhere. Votes are only counted. Nobody’s tax is earmarked for one project, and most of these cost money over several years. Figures last checked December 2026.<span id="rep"></span></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),gbp=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
+const sig=(n,d=2)=>Number(n.toPrecision(d)).toLocaleString('en-GB',{maximumFractionDigits:6});
+const num=n=>n>=10?Math.floor(n).toLocaleString('en-GB'):n>=1?(Math.floor(n*10)/10).toString():sig(n);
+const len=m=>m>=1000?sig(m/1000,3)+'km':m>=1?sig(m,3)+'m':m>=.01?sig(m*100)+'cm':sig(m*1000)+'mm';
+const car=x=>num(x>=1?x:x*4); // under one car, count in quarters of a car
+const pct=x=>x>=1?num(x):sig(x*100)+'%';
+// cost = pounds per one unit
+const dur=h=>h>=48?num(h/24)+' days':h>=2?num(h)+' hours':h*60>=2?Math.floor(h*60)+' minutes':(x=>x+(x===1?' second':' seconds'))(Math.max(1,Math.floor(h*3600)));
+const hrs=h=>h>=2?num(h)+' hours':dur(h);
+const area=x=>x>=1e4?sig(x/1e4,3)+'m²':x>=1?sig(x,2)+'cm²':sig(x*100)+'mm²';
+const area2=x=>x>=1e6?sig(x/1e6,3)+'km²':x>=1e4?sig(x/1e4,3)+' hectares':sig(x,3)+'m²';
+const kg=x=>x>=1000?sig(x/1000,3)+' tonnes':x>=1?sig(x,2)+'kg':sig(x*1000)+'g';
+const lit=x=>x>=1?Math.floor(x).toLocaleString('en-GB')+(x<2?' litre':' litres'):sig(x*1000)+'ml';
+const D=[
+{k:'north',c:7.8e6/8760,f:hrs,o:'of Number 10 North’s estimated running costs',n:'About £7.8m a year, or £890 an hour. That adds £2.8m basic pay for 50 advertised jobs, a <a href="https://uk.news.yahoo.com/cumbria-armed-police-drafted-protect-050000178.html">£4m police protection unit</a> being considered, which would also guard the Prime Minister’s home, and a <a href="https://kiosknews.app/article/7cc09066e77f6875">£1m press estimate for hotels</a>. The government has not published a total.',p:'Cabinet Office, police and other departments',u:'https://www.yahoo.com/news/politics/articles/sinking-feeling-no-10-north-190000277.html',s:'Pay figure: The Telegraph, Nov 2026'},
+{k:'swad',c:8000,f:pct,o:'of the “Swadlincote Stonehenge” roundabout',i:'“Swadlincote Stonehenge” roundabout',one:'“Swadlincote Stonehenge” roundabouts',n:'£8,000 to swap a grassy Derbyshire roundabout with hanging baskets for white stones, pebbles and rocks in wire cages.',p:'South Derbyshire District Council',u:'https://uk.news.yahoo.com/swadlincote-stonehenge-roundabout-redesign-dubbed-133140746.html',s:'Yahoo News'},
+{k:'banksy',c:50000,f:pct,o:'of scrubbing a Banksy off a court',i:'Banksy scrubbed off a court',one:'Banksys scrubbed off a court',n:'£50,000 to remove his mural from the listed Royal Courts of Justice. Guarding it cost another £35,300.',p:'Ministry of Justice',u:'https://www.aol.com/articles/banksy-artworks-cost-taxpayers-almost-193823000.html',s:'AOL'},
+{k:'cannon',c:322000/27000,f:lit,o:'of water cannon that London could never use',n:'More than £322,000 to buy, fit out and repair three. They were never authorised for use, and sold for £11,025. Each held <a href="https://en.wikipedia.org/wiki/Wasserwerfer_9000">9,000 litres</a>.',p:'London taxpayers, through the Mayor’s office',u:'https://www.london.gov.uk/press-releases/mayoral/water-cannon-sold-to-help-fund-youth-projects',s:'Mayor of London'},
+{k:'study',c:896681/45000,f:len,o:'of an imaginary bridge to Northern Ireland',n:'The study cost £896,681. It put a bridge at £335bn and called the idea impossible to justify. The likeliest route was about <a href="https://www.aol.com/feasibility-study-assessing-northern-ireland-085956377.html">45km</a>.',p:'Department for Transport',u:'https://www.gov.uk/government/publications/union-connectivity-review-final-report/union-connectivity-review-and-fixed-link-feasibility-study-costs',s:'Department for Transport'},
+{k:'dance',c:199922,f:pct,o:'of a study into who owns internet dances',one:'studies into who owns internet dances',i:'study into who owns internet dances',n:'£199,922 for “Moving Online: Ontology and Ownership of Internet Dance” at Coventry University. It looks at who gets credit when online dances are copied. It ran from November 2022 to June 2025.',p:'Arts and Humanities Research Council',u:'https://gtr.ukri.org/find-research-and-innovation/project/f431f2fa-2643-47c2-b1cf-87f078da7f06',s:'UKRI grant record'},
+{k:'folk',c:1188320/(1826*24),f:dur,o:'of a study into getting more people to sing folk songs',n:'£1,188,320 for Access Folk at the University of Sheffield, a five-year project to increase and diversify folk singing in England.',p:'UK Research and Innovation',u:'https://gtr.ukri.org/find-research-and-innovation/project/18eb9ba3-671d-4aac-a319-f91dcb9cfcf8',s:'UKRI grant record'},
+{k:'helena',c:285.5e6/1950,f:len,o:'of runway too windy for the planes it was built for',n:'£285.5m from the aid budget for an airport on St Helena, shared across its 1,950m runway. Test flights in 2016 found dangerous winds, which <a href="https://huffingtonpost.co.uk/amp/entry/mps-in-damning-report-on-unusable-285-5m-airport-for-remote-island-of-st-helena_n_13626892">Charles Darwin had noted in 1836</a>. Smaller planes have flown there since 2017.',p:'Department for International Development',u:'https://www.nao.org.uk/press-releases/fcdos-285-million-investment-in-st-helena-airport-has-not-yet-achieved-expected-benefits/',s:'National Audit Office'},
+{k:'vw',c:33310,f:car,o:'quarters of an electric Volkswagen for Albania’s prisons',i:'quarter of an electric Volkswagen for Albania’s prisons',one:'electric Volkswagens for Albania’s prisons',i1:'electric Volkswagen for Albania’s prisons',t:'Electric Volkswagens for Albania’s prisons',n:'£499,650 for 15 electric cars, <a href="https://fullfact.org/online/albania-porsches-prisoner-transfer-deal/">Volkswagens</a>, to carry prison staff. They were part of a deal for Albania to take back 200 prisoners. That is £33,310 a car, so each quarter of a car is £8,328.',p:'Foreign, Commonwealth and Development Office',u:'https://www.contractsfinder.service.gov.uk/Notice/0c2e6b07-0cdf-421f-ad52-69e3ddd5747d',s:'Government contract notice'},
+{k:'mice',c:2.1e6/65e6,f:area2,o:'of a failed war on giant mice',n:'£2.1m towards wiping out oversized mice that eat rare albatross chicks on Gough Island in the South Atlantic. The <a href="https://whc.unesco.org/document/223994">2021 attempt failed</a>. The island covers about 65 square kilometres.',p:'Department for Environment, Food and Rural Affairs',u:'https://publications.parliament.uk/pa/cm201919/cmselect/cmenvaud/88/8807.htm',s:'Commons Environmental Audit Committee'},
+{k:'opera',c:200165/(1216*24),f:dur,o:'of finding new fans for all-female opera in Shanghai',n:'£200,165 for a University of Leeds project to bring traditional Yue opera to city audiences through digital media. It came from the Newton Fund, which is aid money. It ran from November 2018 to February 2022.',p:'Newton Fund',u:'https://gtr.ukri.org/find-research-and-innovation/project/7e9e97d3-2eae-45ad-83a3-25b678bbb092',s:'UKRI grant record'},
+{k:'plane',c:900000/58.82,f:len,o:'of a Union Jack paint job on an RAF plane',n:'About £900,000 to repaint the grey Voyager used by the Prime Minister and the royal family. The plane is <a href="https://www.des.mod.uk/what-we-do/raf-procurement-support/a330-voyager">58.82m long</a>.',p:'Ministry of Defence',u:'https://parallelparliament.co.uk/question/60842/voyager-aircraft',s:'Ministry of Defence answer to Parliament'},
+{k:'eat',c:5.24,f:num,i:'Eat Out to Help Out discount',o:'Eat Out to Help Out discounts',n:'The scheme paid £849m towards more than 160 million meals in August 2020. The average discount was £5.24.',p:'HM Treasury, through HMRC',u:'https://gov.uk/government/statistics/eat-out-to-help-out-statistics/eat-out-to-help-out-statistics-commentary',s:'HMRC statistics'},
+{k:'covid',c:224.5e6/(1555*24),f:dur,o:'of the Covid Inquiry',n:'£224.5m by 30 September 2026, spread over every day since it was set up in June 2022: about £144,000 a day. It has not finished.',p:'Cabinet Office',u:'https://commonslibrary.parliament.uk/research-briefings/cbp-10981/',s:'House of Commons Library'},
+{k:'tram',c:13.1e6/(3393*24),f:dur,o:'of the inquiry into Edinburgh’s trams',n:'£13.1m over nine years to work out why the trams were late and over budget. We spread the cost over every day from June 2014 to September 2023.',p:'Transport Scotland',u:'https://www.parliament.scot/-/media/files/committees/finance-and-public-administration-committee/publicinquiries_updatedcoststable_nov25.pdf',s:'Scottish Parliament'},
+{k:'yacht',c:2.476e6/(492*24),f:dur,o:'of planning a royal yacht that was never built',n:'£2.476m by 4 October 2022 on staff, consultants and private sector support for the national flagship. It was <a href="https://inkl.com/news/sunak-sinks-new-royal-yacht-plan-in-favour-of-ocean-surveillance-ship">cancelled the next month</a>. We spread it from the announcement in May 2021.',p:'Ministry of Defence',u:'https://www.parallelparliament.co.uk/question/59488/national-flagship-procurement',s:'Ministry of Defence answer to Parliament'},
+{k:'prison',c:15.4e6/1400,f:num,i:'bed in an asylum centre that never opened',o:'beds in an asylum centre that never opened',n:'The Home Office paid £15.4m for a contaminated old prison at Northeye in Sussex, expecting about 1,400 beds. The sellers had paid £6.3m a year earlier. It was never used.',p:'Home Office',u:'https://www.nao.org.uk/press-releases/purchase-of-the-northeye-site-for-asylum-accommodation-did-not-meet-minimum-standards/',s:'National Audit Office'},
+{k:'tunnel',c:33e6,f:pct,o:'of paying off Eurotunnel',i:'payoff to Eurotunnel',one:'payoffs to Eurotunnel',n:'£33m to settle a legal challenge over no-deal Brexit ferry contracts. One of the firms given a contract had no ships.',p:'Department for Transport',u:'https://www.nao.org.uk/wp-content/uploads/2019/05/Out-of-court-settlement-with-Eurotunnel.pdf',s:'National Audit Office'},
+{k:'oracle',c:128.1e6/(3162*24),f:dur,o:'of Birmingham council’s runaway IT system',n:'£128.1m so far on switching to Oracle, against a 2019 forecast of £19.96m. We spread it over every day since April 2018, the first year it was budgeted for.',p:'Birmingham City Council',u:'https://www.theregister.com/a/5312563',s:'The Register, on council audit papers'},
+{k:'HS2',c:95.2e9/225000,f:len,o:'of HS2',n:'Phase One is now put at £87.7–102.7bn for 225km from London to Birmingham. We use the midpoint: about £423,000 a metre.',p:'Department for Transport',u:'https://data.parliament.uk/DepositedPapers/Files/DEP2026-0345/HS2_Parliamentary_Report_May_2026.pdf',s:'HS2 report to Parliament, May 2026'},
+{k:'door',c:7294667/20000,f:area,o:'of the House of Lords’ new entrance',n:'£7.3m to rebuild the Peers’ Entrance, part of a £9.6m scheme. The new door then needed someone on hand to press the button. Its size is not published, so we assume a doorway of 2m by 1m.',p:'House of Lords',u:'https://committees.parliament.uk/publications/49713/documents/266466/default/',s:'House of Lords report'},
+{k:'bats',c:114e6/900,f:len,o:'of the HS2 bat tunnel',n:'£114m in 2022 prices for about 900m of concrete arches and mesh, so rare bats do not meet trains.',p:'Department for Transport',u:'https://www.hs2.org.uk/building-the-railway/environmental-sustainability/green-corridor/sheephouse-wood-bat-protection-structure/',s:'HS2 Ltd'},
+{k:'dot',c:532000/(577*24),f:dur,o:'of the GOV.UK rebrand that moved the dot',n:'£532,000 on three agency contracts for a new look. It turned the black header blue and moved the dot in the logo. We spread it from the first contract in December 2023 to the launch in June 2025.',p:'Cabinet Office and DSIT',u:'https://parallelparliament.co.uk/question/88699/electronic-government-logos',s:'Ministerial answer, Nov 2025'},
+{k:'mound',c:6e6/25,f:len,o:'of the Marble Arch Mound, in height',n:'£6m for a temporary 25m hill beside Oxford Street, up from a £3.3m forecast. It closed after about six months.',p:'Westminster City Council',u:'https://www.cityam.com/?p=1799285',s:'City AM, quoting the council'},
+{k:'stone',c:179.2e6/3219,f:len,o:'of the Stonehenge tunnel that was never dug',n:'£179.2m was spent planning a two-mile road tunnel before it was scrapped in 2024.',p:'National Highways',u:'https://www.lbc.co.uk/article/stonehenge-tunnel-plan-officially-scrapped-after-179-000-000-spent-5HjdWYC_2/',s:'LBC'},
+{k:'ajax',c:8.5e9/589/40000,f:kg,o:'of an Ajax armoured vehicle',n:'A £2.2bn rise in November 2026 took the budget to <a href="https://www.army-technology.com/news/british-armys-ajax-cost-now-exceeds-14m-per-vehicle/">£8.5bn for 589 vehicles</a>, over £14m each, including the money to maintain them. It is more than nine years late, and trials were halted over noise and vibration. Each weighs about <a href="https://www.forcesnews.com/services/army/ajax-after-years-rising-costs-damage-and-delays-army-says-its-ready-rumble">40 tonnes</a>.',p:'Ministry of Defence',u:'https://commonsbusiness.parliament.uk/Document/109425/Pdf?subType=Standard',s:'Ministerial statement, Nov 2026'},
+{k:'rwanda',c:72.5e6,f:pct,o:'of sending one volunteer to Rwanda',one:'volunteers sent to Rwanda',i:'volunteer sent to Rwanda',n:'The UK paid Rwanda £290m to take asylum seekers. Four volunteers went, so that is £72.5m each.',p:'Home Office',u:'https://www.gov.uk/government/publications/medp-with-rwanda-and-the-illegal-migration-act-associated-costs/breakdown-of-home-office-costs-associated-with-the-medp-with-rwanda-and-the-illegal-migration-act-2023',s:'Home Office'},
+{k:'bed',c:7523,f:num,i:'order of mattresses and bedding for the Speaker',o:'orders of mattresses and bedding for the Speaker',n:'£7,523 bought four mattresses with bedding, plus bedding for other overnight rooms on the parliamentary estate.',p:'House of Commons',u:'https://uk.news.yahoo.com/lindsay-hoyle-spends-7-500-160046266.html',s:'The Guardian, from an FOI release'},
+{k:'thames',c:267e6/23000,f:len,o:'of the planning application for the Lower Thames Crossing',n:'£267m went on the planning application alone, for 14.3 miles (23km) of new road and tunnel. Approval came in March 2025.',p:'National Highways',u:'https://www.kentonline.co.uk/gravesend/news/amp/plans-for-9bn-thames-crossing-become-britain-s-longest-eve-300085/',s:'Kent Online'},
+{k:'scampton',c:60e6,f:pct,o:'of an asylum base that housed nobody',one:'asylum bases that housed nobody',i:'asylum base that housed nobody',n:'£60m on RAF Scampton, the old Dambusters base, before the plan was scrapped. The <a href="https://www.civilserviceworld.com/professions/article/home-office-wrote-off-485m-after-scrapping-plan-to-accommodate-asylum-seekers-at-former-raf-base">first estimate</a> for setting it up was £5m. The plan ran from March 2023 to September 2024.',p:'Home Office',u:'https://www.gov.uk/government/publications/asylum-accommodation-scampton/scampton-factsheet',s:'Home Office'},
+{k:'hammer',c:54e6/210,f:len,o:'of a bridge that is still shut to cars',n:'£54m on Hammersmith Bridge since cracks closed it to traffic in 2019. Walkers and cyclists can use it. In July 2026 the council said full repairs would cost about £300m and it had no way to pay. The bridge is about <a href="https://en.wikipedia.org/wiki/Hammersmith_Bridge">210m long</a>.',p:'Hammersmith and Fulham Council, the Department for Transport and TfL',u:'https://www.hammersmithsociety.org.uk/wp-content/uploads/2026/06/Hammersmith-Bridge-Restoration-Programme.pdf',s:'Council cabinet report, July 2026'},
+{k:'robin',c:34.4e6/125000,f:num,o:'customers’ share of the losses at Robin Hood Energy',i:'customer’s share of the losses at Robin Hood Energy',n:'Nottingham council set up its own energy firm to help poorer households. Auditors found it had lost £34.4m by March 2019, and it closed the next year. It had <a href="https://nottstv.com/i-take-responsibility-for-robin-hood-energy-says-former-nottingham-city-council-leader-jon-collins/">125,000 customers at its peak</a>, so that is £275 each.',p:'Nottingham City Council',u:'https://democracy.kent.gov.uk/documents/s101542/Item%2011%20Appendix%202.pdf?txtonly=1',s:'Auditors’ public interest report'},
+{k:'caz',c:375000*12/8766,f:hrs,o:'of cameras for a clean air zone that never started',n:'In early 2025 Greater Manchester’s number plate cameras were costing about £375,000 a month. The charging zone they were bought for had just been ruled out. <a href="https://inkl.com/news/defunct-clean-air-zone-roadside-cameras-are-costing-375k-in-electricity-bills-a-month">Police have used some of the images</a> to solve serious crimes.',p:'Mostly central government',u:'https://democracy.greatermanchester-ca.gov.uk/mgConvert2PDF.aspx?ID=36026',s:'Greater Manchester committee report, Feb 2025'},
+{k:'rails',c:821000/18500,f:len,o:'of rails for a Liverpool tram that was never built',n:'£821,000 bought enough steel for about 18.5km of single track. The rails sat in storage at a port and were later sold for £267,657. The whole scheme cost about £70m.',p:'Merseytravel',u:'https://inkl.com/news/what-happened-to-merseytram-the-light-rail-system-proposed-to-link-merseyside',s:'Liverpool Echo'},
+{k:'nimrod',c:3.4e9/(5052*24),f:dur,o:'of building spy planes that were scrapped unused',n:'£3.4bn on Nimrod MRA4 patrol aircraft, cancelled in 2010 before any entered service, then cut up. We spread it from the contract in December 1996 to the cancellation in October 2010.',p:'Ministry of Defence',u:'https://www.nao.org.uk/wp-content/uploads/2011/11/10121520es.pdf',s:'National Audit Office'},
+{k:'space',c:7.35e6/31000,f:kg,o:'of Cornwall’s failed space launch, by rocket weight',n:'A £7.35m grant helped Virgin Orbit launch satellites from Newquay. In January 2023 the <a href="https://physicsworld.com/a/first-uk-space-launch-fails-to-reach-orbit/">31-tonne rocket</a> never reached orbit and all nine satellites were lost. The company folded months later. Cornwall Council’s money for the spaceport is not counted.',p:'UK Space Agency',u:'https://www.gov.uk/government/news/uk-space-agency-confirms-735-million-funding-to-support-small-satellite-launch-from-cornwall',s:'UK Space Agency'},
+{k:'public',c:30000/168,f:dur,o:'of running The Public, an arts centre that shut after five years',n:'The council was paying £30,000 a week to keep it open when it closed in November 2013. The building cost £72m, but part of that was Lottery money, so we only count the running cost. It is now a sixth-form college.',p:'Sandwell Council',u:'https://www.birminghampost.co.uk/news/news-opinion/joe-holyoaks-opinion-public-west-6480838',s:'Birmingham Post'},
+{k:'npfit',c:9.8e9/(9*8766),f:dur,o:'of the NHS computer system that was abandoned',n:'The National Programme for IT was launched in 2002 and dismantled in 2011. Its forecast cost was £9.8bn. Some parts worked and are still used. We spread the cost over those nine years.',p:'Department of Health',u:'https://publications.parliament.uk/pa/cm201314/cmselect/cmpubacc/294/294.pdf',s:'Commons Public Accounts Committee'}];
+// One line drawing per item, on a 48 by 48 grid. o() draws a circle.
+const o=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const ART={
+north:'M13 44V9h22v35M7 44h34M13 17h22M19 22v9M25 22h5v9h-5z'+o(31,37,.8),
+swad:o(24,24,20)+'M19 13a12 12 0 0 1 15 6l1-5M34 19l-5 0M35 28a12 12 0 0 1-13 8l4 4M22 36l3-4M14 31a12 12 0 0 1 1-14l-5 1M15 17l1 5'+o(24,25,3),
+banksy:'M6 26h22l-3 18H9zM6 26a11 9 0 0 1 22 0M36 4v24M32 28h8l2 14H30zM34 34v8M38 34v8',
+cannon:'M4 38h3V24h20v14H15M27 28h8l7 6v4h-3M31 38h-4M12 24v-5l9-3M25 13c6-4 12-4 19-1M26 17c6-2 11-1 16 3'+o(11,39,4)+o(35,39,4),
+study:'M3 36h42M14 42V12M34 42V12M3 28Q11 25 14 12Q24 38 34 12Q37 25 45 28M9 26v10M20 25v11M28 25v11M39 26v10M4 6a4 4 0 0 1 7-2a4 4 0 0 1 6 4H6a3 3 0 0 1-2-2',
+dance:'M12 3h24v42H12zM21 41h6'+o(25,12,3)+'M25 15l-1 9M24 18l-7-4M25 18l6-5M24 24l-6 4 1 7M24 24l6 4-3 7',
+folk:o(17,28,13)+o(20,32,3.5)+'M11 24h3M20 23h3M35 24V8l9-3v15'+o(32,24,3)+o(41,20,3),
+helena:'M10 44V4M10 8l26 4v9l-26 4M19 9.500v14M28 11v11M20 32h18a4 4 0 1 0-4-4M20 38h22M20 44h12a3 3 0 0 0 0-6',
+vw:'M8 34H4v-9l7-2 6-9h14l7 9 6 2v9h-4M17 34h14M12 23h25M24 14v9'+o(12.5,34,4.5)+o(35.500,34,4.5)+'M26 25l-4 5h5l-3 5',
+mice:'M9 38c-2-12 6-19 16-19 9 0 14 7 18 15 1 2 0 4-3 4zM9 38c-6 0-7-8-2-11s3-9-2-9'+o(28,16,6)+o(36,28,1)+'M43 34l3-3M43 35l4 1M16 38v4M32 38v4',
+opera:'M24 42L4 20a28 28 0 0 1 40 0zM24 42L13 13.500M24 42V11.500M24 42L35 13.500M15 32a13 13 0 0 1 18 0',
+plane:'M4 24l5 6h30c6 0 6-7 0-8H28L18 9h-6l6 13h-8l-5-6H2zM16 34v6M24 34v10M32 34v4M35 26h4',
+eat:o(24,24,11)+o(24,24,6)+'M5 5v9a3.500 3.500 0 0 0 7 0V5M8.500 5v38M41 43V5c-5 4-5 15-4 20h4',
+covid:o(20,20,16)+'M32 32l12 12'+o(20,20,6)+'M20 14v-4M20 26v4M14 20h-4M26 20h4M15.800 15.800l-2.800-2.800M24.200 15.800l2.800-2.800M15.800 24.200l-2.800 2.800M24.200 24.200l2.800 2.800',
+tram:'M14 9h20a4 4 0 0 1 4 4v23H10V13a4 4 0 0 1 4-4zM14 15h20v10H14zM24 15v10M24 9V3M17 3h14M14 36l-5 8M34 36l5 8M11 41h26'+o(16,31,1.500)+o(32,31,1.500),
+yacht:'M3 32h42l-6 10H10zM11 32v-7h21l6 7M17 25v-6h10v6M22 19V5M22 5l10 3-10 4M16 29h3M23 29h3',
+prison:'M6 44V16h36v28zM12 24h9v11h-9zM16.500 24v11M27 24h9v11h-9zM31.500 24v11M6 11'+o(10,11,3.500).slice(0)+o(17,11,3.500)+o(24,11,3.500)+o(31,11,3.500)+o(38,11,3.500),
+tunnel:'M3 44V25a21 21 0 0 1 42 0v19zM11 44V27a13 13 0 0 1 26 0v17M29 27a4 4 0 0 0-8 1v9c0 2-1 3-2 3h11M18 33h8',
+oracle:'M4 7h40v27H4zM17 43h14M24 34v9M24 12l10 17H14zM24 18v5M24 26v.2',
+HS2:'M3 35V15h20c10 0 20 10 22 16 0 3-2 4-5 4zM28 20l9 7H28zM8 20h5v7H8zM18 20h5v7h-5zM3 42h42M10 38v4M22 38v4M34 38v4',
+door:'M8 44V18a13 13 0 0 1 26 0v26zM21 5v39M4 44h34M18 26v4M24 26v4M39 22h6v9h-6z'+o(42,26.500,1),
+bats:'M24 19l-3-5-1 5C16 13 9 12 3 17c5 0 8 4 7 9 4-2 8-1 9 3l5 9 5-9c1-4 5-5 9-3-1-5 2-9 7-9-6-5-13-4-17 2l-1-5z',
+dot:'M4 8h40v32H4zM4 16h40'+o(13,28,3.500)+'M20 28h9M26 24l4 4-4 4'+o(37,28,3.500),
+mound:'M2 42l14-24h16l14 24zM24 42l-5-5 9-5-9-5 5-4M24 18v-6'+o(24,8,4)+'M12 36h3M35 34h3M33 25h2',
+stone:'M3 43h42M7 43V20h6v23M19 43V20h6v23M4 14h24v6H4zM33 43V22h7v21M30 16h13v6H30z',
+ajax:'M4 32l4-7h28l8 7-5 9H9zM13 25l3-9h14l4 9M32 19h14M20 16v-4h6v4'+o(14,36,2.500)+o(24,36,2.500)+o(34,36,2.500),
+rwanda:'M6 16h36v26H6zM17 16v-6h14v6M14 16v26M34 16v26M11 42v3M37 42v3M24 16v7M21 23h6v9h-6z',
+bed:'M4 42V10M4 34h40v8M44 34v-7a6 6 0 0 0-6-6H19v13'+o(11.500,27,4),
+thames:'M14 3h18l9 9v26H14zM32 3v9h9M20 19h15M20 25h15M20 31h9M9 9v34h26M4 15v32h24',
+scampton:'M3 43V25a21 17 0 0 1 42 0v18zM11 43V28h26v15M24 28v15M19 35v2M29 35v2M24 8V3M24 3l7 2-7 2',
+hammer:'M4 17h40v11H4zM11 28v16M37 28v16M7 44h8M33 44h8M15 17L9 28M26 17l-6 11M37 17l-6 11'+o(11,11,3.500)+o(37,11,3.500),
+robin:'M14 4c20 8 20 32 0 40M14 4v40M5 24h38M37 18l6 6-6 6M5 24l-3-4M5 24l-3 4M10 24l-3-4M10 24l-3 4',
+caz:'M7 14l29-8 5 14-29 8zM36 6l6 2 2 8-3 4M22 26l-4 12H5M5 31v14'+o(14,20,1),
+rails:'M17 3L7 45M31 3l10 42M14.500 11h19M12.500 20h23M10.500 29h27M8.500 38h31',
+nimrod:'M24 3c3 0 4 4 4 9l17 11v5l-17-4v11l6 5v4l-10-3-10 3v-4l6-5V24L3 28v-5l17-11c0-5 1-9 4-9zM3 36h5M40 36h5M6 41h4M38 41h4',
+space:'M24 36c7-6 9-13 8-22H16c-1 9 1 16 8 22zM16 17l-7-8V3l9 6M32 17l7-8V3l-9 6'+o(24,23,3)+'M22 14V6M26 14V8M3 44q4-5 8 0t9 0 8 0 9 0 8 0',
+public:'M5 19h38v22H5zM24 4L11 19M24 4l13 15M18 25l12 10M30 25L18 35',
+npfit:'M5 5h31l7 7v31H5zM14 5v12h17V5M25 8v5M12 43V25h24v18M24 29v10M19 34h10'};
+const svg=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${ART[k]}"/></svg>`;
+// The first plaque anyone sees is one of these.
+const OPEN=['mice','study','bats','helena','vw','door','rwanda','dance','scampton','north'];
+function band(t,b){let x=0,lo=0;for(const [hi,r] of b){x+=Math.max(0,Math.min(t,hi)-lo)*r;lo=hi}return x}
+// NHS cost by age: OBR end points, IFS ratios between
+const H=[[45,2000],[65,4000],[70,6000],[85,13000]];
+function nhs(a){if(a<=45)return 2000;for(let i=1;i<H.length;i++)if(a<=H[i][0]){const [x,y]=H[i-1],[X,Y]=H[i];return y+(a-x)/(X-x)*(Y-y)}return 13000}
+const SHARED=7715;
+// pay is a list: one entry per adult, each taxed alone. Everything else is for the household.
+function calc({age,pay,self,scot,kids,sch,pen,ct,ben,pp,cig,oth}){
+ const n=pay.length,sp1=pen?241.30*52:0;let it=0,ni=0,inc=0,top=0;
+ pay.forEach((sal,i)=>{const own=sal*(1-pp/100)+sp1,pa=Math.max(0,12570-Math.max(0,own-100000)/2),t=Math.max(0,own-pa);
+  it+=band(t,scot?[[3967,.19],[16956,.20],[31092,.21],[62430,.42],[125140,.45],[Infinity,.48]]:[[37700,.20],[125140,.40],[Infinity,.45]]);
+  ni+=pen?0:band(Math.max(0,sal-12570),[[37700,self&&!i?.06:.08],[Infinity,.02]]);inc+=own;top=Math.max(top,own)});
+ const cb=kids?(27.05+17.90*(kids-1))*52*(1-Math.min(1,Math.max(0,(top-60000)/20000))):0;
+ const d=Math.max(0,inc+ben+cb-it-ni-ct),a=5600/.27,z=11900/.11;
+ const vat=d<=a?d*.27:d>=z?d*.11:5600+(d-a)*(11900-5600)/(z-a),fag=cig*52*13.35;
+ const ch=kids*2000+Math.min(sch,kids)*8580+cb,care=nhs(age)*n,sp=sp1*n,shr=SHARED*n;
+ const tax=it+ni+ct+vat+fag+oth;return{n,it,ni,c:ct,d,vat,fag,oth,care,ch,sp,ben,shr,tax,net:tax-care-ch-sp-ben-shr}}
+window.taxCalc=calc;
+// council tax: Band D, then the figure for "Not sure"
+const CT={e:[2392,1868],w:[2283,2029],s:[1653,1469],n:[0,1239]},NINTHS={A:6,B:7,C:8,D:9,E:11,F:13,G:15,H:18,I:21},SCOT={E:473/360,F:585/360,G:705/360,H:882/360};
+function ctax(){const b=$('ctb').value,l=$('loc').value;if(b==='no')return 0;if(b==='own')return v('ct');if(!NINTHS[b])return CT[l][1];
+ return CT[l][0]*(l==='s'&&SCOT[b]||NINTHS[b]/9)*(!$('onel').hidden&&$('one').checked?.75:1)}
+
+const F=['sal','age','who','sal2','loc','ctb','ct','one','job','kids','sch','pen','ben','pp','cig','oth','name'];
+let ord=D.map((_,i)=>i),lim=9,cur=0,shown=false,R=null,pot=0;
+const v=i=>Math.max(0,parseFloat($(i).value)||0);
+const get=x=>{const n=pot/x.c;return{q:x.f(n),o:x.i&&x.f(n)==='1'?n>=1&&x.i1||x.i:x.one&&n>=1?x.one:x.o}};
+const nice=x=>{const n=pot/x.c;return OPEN.includes(x.k)&&(x.k!=='vw'||n>=.25)||n>=(x.f===pct?.01:x.f===len?.01:x.f===dur||x.f===hrs?.05:1)};
+const who=()=>$('name').value.trim();
+function fields(){
+ const k=+$('kids').value,s=$('sch'),old=s.options.length?+s.value:k;$('schl').hidden=!k;
+ if(s.options.length!==k+1){s.innerHTML=Array.from({length:k+1},(_,i)=>`<option>${i}</option>`).join('');s.value=s.dataset.t?Math.min(old,k):k}
+ const two=$('who').value==='2';$('sal2l').hidden=!two;$('sal2').required=two;
+ $('pent').textContent=two?'We each get the full new State Pension':'I get the full new State Pension';$('penl').hidden=v('age')<66;
+ const l=$('loc').value,c=$('ctb');if(c.dataset.l!==l){const old=c.value,B=l==='n'?[]:[...(l==='w'?'ABCDEFGHI':'ABCDEFGH')];c.innerHTML='<option value="">Not sure</option>'+B.map(b=>`<option value="${b}">Band ${b}</option>`).join('')+'<option value="own">I know my bill</option><option value="no">I don’t pay it</option>';c.value=[...c.options].some(o=>o.value===old)?old:'';c.dataset.l=l;$('ctn').textContent=l==='n'?'Your rates':'Council tax band'}
+ const own=c.value==='own';$('ctl').hidden=!own;$('ct').required=own;$('onel').hidden=!(NINTHS[c.value]&&$('who').value==='1');
+ $('as').textContent=`We’re assuming you live in ${$('loc').selectedOptions[0].text}, are ${$('job').value==='s'?'self-employed':'employed'}, have ${k?k+(k>1?' children':' child'):'no children'}, get ${v('ben')?gbp(v('ben'))+' in':'no'} benefits and pay ${v('pp')}% into a pension.`}
+function pick(){const a=D.map((_,i)=>i).filter(i=>i!==cur&&nice(D[i])),b=a.length?a:D.map((_,i)=>i).filter(i=>i!==cur);cur=b[Math.floor(Math.random()*b.length)]}
+function work(){
+ const age=v('age');R=calc({age,pay:$('who').value==='2'?[v('sal'),v('sal2')]:[v('sal')],self:$('job').value==='s',scot:$('loc').value==='s',kids:+$('kids').value,sch:+$('sch').value||0,pen:age>=66&&$('pen').checked,ct:ctax(),ben:v('ben'),pp:Math.min(100,v('pp')),cig:v('cig'),oth:v('oth')});
+ pot=R.tax}
+function draw(){
+ const none=pot<1,g=none?{q:'nothing',o:'at all'}:get(D[cur]);$('pi').style.display=none?'none':'';$('pi').firstElementChild.setAttribute('d',ART[D[cur].k]);$('pvote').dataset.v=D[cur].k;$('next').hidden=$('pvote').hidden=$('share').hidden=$('else').hidden=$('wn').hidden=none;$('pn').textContent=who();$('pn').parentNode.className=who()?'nm':'';const us=R.n>1?'your household':'you';$('pv').textContent=(who()?'this':'This')+` year ${us} paid for`;$('pq').textContent=g.q;$('pq').className=g.q.length>6?'l':'';$('po').textContent=g.o;
+ $('wt').textContent=none?'On these numbers you pay no tax this year, so there is nothing to put on the plaque.':`Based on all ${gbp(R.tax)} of tax ${us} ${R.n>1?'pays':'pay'} this year, including council tax and an estimate for VAT.`;
+ $('ll').textContent=`Your ${gbp(pot)} of tax would also have covered any one of these. All were bought with UK public money.`;
+ const all=ord.filter(i=>i!==cur).sort((a,b)=>nice(D[b])-nice(D[a]));$('moreb').hidden=all.length<=lim;$('moreb').textContent=`Show ${Math.min(9,all.length-lim)} more`;
+ $('vat').textContent=`${R.n>1?'Your household':'You'} should have about ${gbp(R.d)} left after income tax, National Insurance and council tax. We assume ${R.d?sig(R.vat/R.d*100):0}% of that goes on VAT and duties, which is ${gbp(R.vat)}.`;
+ $('list').innerHTML=all.slice(0,lim).map(i=>{const x=D[i],g=get(x);return`<article class="it">${svg(x.k)}<div><strong>${g.q}</strong><h3>${g.o}</h3><div class="rw"><details><summary>Cost and source</summary><p>${x.n}</p><p>Paid by: ${x.p}. <a href="${x.u}">${x.s}</a></p><button type="button" data-i="${i}">Put it on my plaque</button></details><button type="button" class="vt" data-v="${x.k}">Vote worst</button></div></div></article>`}).join('');tally();
+ const x=D[cur];$('wn').innerHTML=`${x.n} Paid by: ${x.p}. <a href="${x.u}">${x.s}</a>`;
+ $('net').textContent=gbp(R.net);
+ $('nt').innerHTML=R.net>0?'Your net contribution: tax you pay, minus the NHS, schooling, pension and benefits you get, and your share of defence, roads and the rest.':'Your net contribution. You get more than you put in. So do <a href="https://ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/theeffectsoftaxesandbenefitsonhouseholdincome/financialyearending2025">54.2% of people</a>, counted by household, even before defence and roads.';
+ const L=[['Income tax',R.it],['National Insurance',R.ni],['Council tax or rates',R.c],['VAT and duties (estimate)',R.vat],['Cigarettes',R.fag],['Other tax',R.oth],['NHS, average for your age',-R.care],['Your children',-R.ch],['State Pension',-R.sp],['Benefits',-R.ben],['Defence, roads, police and the rest',-R.shr]].filter((x,i)=>i<4||x[1]),m=Math.max(1,...L.map(x=>Math.abs(x[1])));
+ $('rows').innerHTML=L.map(([a,b])=>`<div class="r${b<0?' m':''}"><span>${a}</span><b>${gbp(b||0)}</b><i style="--w:${Math.abs(b)/m*100}%"></i></div>`).join('')}
+function show(on){shown=on;$('ask').hidden=on;$('out').hidden=!on;if(on)draw();save()}
+function save(){window.claude?.hot?.snapshot(()=>({f:Object.fromEntries(F.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value])),t:$('sch').dataset.t||'',cur,shown,ord,lim}))}
+$('f').addEventListener('input',e=>{if(e.target.id==='sch')e.target.dataset.t=1;fields();save()});
+$('more').addEventListener('invalid',()=>$('more').open=true,true);
+$('f').addEventListener('submit',e=>{e.preventDefault();work();cur=-1;lim=9;for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}ord=[0,...ord.filter(i=>i)];const a=OPEN.map(k=>D.findIndex(x=>x.k===k)).filter(i=>nice(D[i]));a.length?cur=a[Math.floor(Math.random()*a.length)]:pick();show(true);scrollTo(0,0)});
+$('edit').onclick=()=>{show(false);scrollTo(0,0)};
+$('next').onclick=()=>{pick();draw();save()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v)return;cur=+b.dataset.i;draw();save();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+// Votes. The site keeps one number per item and nothing about who voted. Your own ticks stay in this browser.
+let votes={},live=false,mine=new Set();try{mine=new Set(JSON.parse(localStorage.getItem('voted')||'[]').filter(k=>ART[k]))}catch{}
+const API=window.top===window&&location.protocol.startsWith('http')?'/api/votes':'';
+const title=x=>{const t=(x.t||x.o).replace(/^of /,'').replace(/, (in height|by rocket weight)$/,'');return t[0].toUpperCase()+t.slice(1)};
+const count=k=>live?votes[k]||0:mine.has(k)?1:0;
+function tally(){
+ document.querySelectorAll('.vt').forEach(b=>{const y=mine.has(b.dataset.v);b.setAttribute('aria-pressed',y);b.textContent=y?'✓ Voted':'Vote worst'});
+ const T=D.filter(x=>count(x.k)>0).sort((a,b)=>count(b.k)-count(a.k)).slice(0,10),m=T[0]?count(T[0].k):1,all=D.reduce((a,x)=>a+count(x.k),0);
+ $('lt').textContent=!all?'No votes yet. Tap “Vote worst” on anything above to start it off.':live?`${all.toLocaleString('en-GB')} ${all===1?'vote':'votes'} so far. Tap “Vote worst” on anything above to add yours.`:'These are just your own votes. Everyone’s will count once the site has its own address.';
+ $('lo').innerHTML=T.map((x,i)=>`<li><b>${i+1}</b>${svg(x.k)}<span>${title(x)}</span><b>${count(x.k).toLocaleString('en-GB')}</b><i style="--w:${count(x.k)/m*100}%"></i></li>`).join('')}
+let busy=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('.vt');if(!b||busy)return;const k=b.dataset.v,d=mine.has(k)?-1:1;
+ const flip=n=>{n>0?mine.add(k):mine.delete(k);votes[k]=Math.max(0,(votes[k]||0)+n);try{localStorage.setItem('voted',JSON.stringify([...mine]))}catch{}tally()};
+ flip(d);if(!live)return;busy=true;
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,d})});if(!r.ok)throw 0;votes=await r.json();tally()}catch{flip(-d);$('lt').textContent='That vote didn’t go through. Try again in a minute.'}busy=false});
+if(API)fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(j=>{votes=j;live=true;tally()}).catch(()=>{});
+$('moreb').onclick=()=>{lim+=9;draw();save()};
+// On its own web address the page shares its own link. Inside claude.ai it shares the artifact link.
+const LINK=window.top===window&&location.protocol==='https:'?location.origin+location.pathname:'https://claude.ai/artifact/VGZxX4b3ap3vcHMoyEdHXB';
+const said=()=>{const g=get(D[cur]);return`This year ${R.n>1?'our household':'I'} paid for ${g.q} ${g.o}. What did your tax buy?`};
+async function paint(){
+ await document.fonts?.load('700 60px Cabin').catch(()=>{});
+ const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=c.height=1080;
+ x.fillStyle='#d9b9a6';x.fillRect(0,0,W,W);
+ for(let r=0;r<20;r++)for(let i=-1;i<12;i++){x.fillStyle=r%2?'#9a3d28':'#a8462f';x.fillRect(i*92+(r%2?46:0)+2,r*56+2,88,52)}
+ const X=540,Y=500,r=440;x.save();x.shadowColor='#0007';x.shadowBlur=30;x.shadowOffsetX=14;x.shadowOffsetY=22;x.fillStyle='#143465';x.beginPath();x.arc(X,Y,r+22,0,7);x.fill();x.restore();
+ x.fillStyle='#f4f6f9';x.beginPath();x.arc(X,Y,r+14,0,7);x.fill();
+ const g=x.createRadialGradient(400,280,20,X,Y,r);g.addColorStop(0,'#2f68b8');g.addColorStop(.5,'#1b4b8f');g.addColorStop(1,'#153b72');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();
+ const L=[{z:128,p:1}],add=(t,z,w,m)=>{if(!t)return;x.font=`${w} ${z}px Cabin,"Gill Sans",Calibri,sans-serif`;let l='';const o=[];for(const k of t.split(' ')){if(l&&x.measureText(l+' '+k).width>m){o.push(l);l=k}else l=l?l+' '+k:k}o.push(l);o.forEach(t=>L.push({t,z,w}))};
+ add($('pn').textContent,50,700,600);add($('pv').textContent,46,600,640);add($('pq').textContent,$('pq').className?96:124,700,800);add($('po').textContent,48,600,690);add('2026–27',34,400,500);
+ let y=Y-L.reduce((a,l)=>a+l.z*1.18,0)/2;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+ for(const l of L){if(l.p){x.save();x.translate(X-72,y);x.scale(3,3);x.strokeStyle='#fff';x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(ART[D[cur].k]));x.restore();y+=l.z*1.18+8;continue}x.font=`${l.w} ${l.z}px Cabin,"Gill Sans",Calibri,sans-serif`;x.fillText(l.t,X,y+l.z*.59);y+=l.z*1.18}
+ x.fillStyle='#14202f';x.fillRect(0,992,W,88);x.fillStyle='#fff';x.font='700 44px Cabin,"Gill Sans",Calibri,sans-serif';x.fillText('What did your tax actually buy?',X,1037);
+ return new Promise(k=>c.toBlob(k,'image/png'))}
+let pic='';
+$('share').onclick=async()=>{const b=await paint(),f=new File([b],'my-tax-plaque.png',{type:'image/png'});
+ if(window.top===window&&navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({files:[f],text:said()+' '+LINK});return}catch(e){if(e.name==='AbortError')return}
+ URL.revokeObjectURL(pic);pic=URL.createObjectURL(b);$('pic').src=pic;$('pic').alt=said();$('dl').href=pic;$('dl').hidden=window.top!==window;
+ $('tip').textContent=matchMedia('(pointer:coarse)').matches?'Press and hold the picture to save or send it.':'Right-click the picture to save or copy it.';$('copy').textContent='Copy text and link';$('box').showModal()};
+$('shut').onclick=()=>$('box').close();$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(said()+' '+LINK)}catch{ok=0}$('copy').textContent=ok?'Copied':'Copy blocked'};
+function start(s){
+ if(s?.f){for(const i of F){if(i==='sch'||i==='ctb')fields();if(i in s.f)$(i).type==='checkbox'?$(i).checked=s.f[i]:$(i).value=s.f[i]}if(s.t)$('sch').dataset.t=1}
+ fields();if(s?.shown&&['sal','age','who'].every(i=>$(i).value)){if(s.ord?.length===D.length)ord=s.ord;lim=s.lim||9;work();cur=D[s.cur]?s.cur:0;show(true)}}
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
