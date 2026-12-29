@@ -1,6 +1,6 @@
 // Serves the page and keeps one number per item: how many people called it the worst value.
 // Nothing about the voter is stored.
-const KEYS = new Set(["north","swad","banksy","cannon","study","dance","folk","helena","vw","mice","opera","plane","eat","covid","tram","yacht","prison","tunnel","oracle","HS2","door","bats","dot","mound","stone","ajax","rwanda","bed","thames","scampton","hammer","robin","caz","rails","nimrod","space","public","npfit"]);
+const KEYS = new Set(["north","swad","banksy","cannon","study","dance","folk","helena","vw","mice","opera","plane","eat","covid","tram","yacht","prison","tunnel","oracle","HS2","door","bats","dot","mound","stone","ajax","rwanda","bed","thames","scampton","hammer","robin","caz","rails","nimrod","space","public","npfit","gbr"]);
 
 async function totals(env) {
   const { results } = await env.DB.prepare("SELECT k, n FROM votes WHERE n > 0").all();
