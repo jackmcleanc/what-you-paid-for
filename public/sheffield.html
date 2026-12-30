@@ -195,8 +195,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.vt');if(!
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,d})});if(!r.ok)throw 0;votes=await r.json();tally()}catch{flip(-d);$('lt').textContent='That vote didn’t go through. Try again in a minute.'}busy=false});
 if(API)fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(j=>{votes=j;live=true;tally()}).catch(()=>{});
 $('moreb').onclick=()=>{lim+=9;draw();save()};
-// On its own web address the page shares its own link. Inside claude.ai it shares the artifact link.
-const LINK=window.top===window&&location.protocol==='https:'?location.origin+location.pathname:'https://claude.ai/artifact/AgUB5ymsCpTMnwstwwvL6d';
+// Always share the public address, wherever the page is opened.
+const LINK='https://what-you-paid-for.pages.dev/sheffield';
 const said=()=>{const g=get(D[cur]);return`Last year my Sheffield council tax paid for ${g.q} ${g.o}. What did yours buy?`};
 // The shared picture leaves out the amounts, because they would give away someone’s band.
 async function paint(){

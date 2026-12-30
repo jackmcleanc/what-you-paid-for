@@ -316,8 +316,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.vt');if(!
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,d})});if(!r.ok)throw 0;votes=await r.json();tally()}catch{flip(-d);$('lt').textContent='That vote didn’t go through. Try again in a minute.'}busy=false});
 if(API)fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(j=>{votes=j;live=true;tally()}).catch(()=>{});
 $('moreb').onclick=()=>{lim+=9;draw();save()};
-// On its own web address the page shares its own link. Inside claude.ai it shares the artifact link.
-const LINK=window.top===window&&location.protocol==='https:'?location.origin+location.pathname:'https://claude.ai/artifact/VGZxX4b3ap3vcHMoyEdHXB';
+// Always share the public address, wherever the page is opened.
+const LINK='https://what-you-paid-for.pages.dev';
 const said=()=>{const g=get(D[cur]);return`Last year ${R.n>1?'our household':'I'} paid for ${g.q} ${g.o}. What did your tax buy?`};
 // The shared picture leaves out the amounts, because they would give away what someone earns.
 async function paint(){
