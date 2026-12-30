@@ -1,6 +1,8 @@
 // Serves the page and keeps one number per item: how many people called it the worst value.
 // Nothing about the voter is stored.
-const KEYS = new Set(["north","swad","banksy","cannon","study","dance","folk","helena","vw","mice","opera","plane","eat","covid","tram","yacht","prison","tunnel","oracle","HS2","door","bats","dot","mound","stone","ajax","rwanda","bed","thames","scampton","hammer","robin","caz","rails","nimrod","space","public","npfit","gbr"]);
+const KEYS = new Set(["north","swad","banksy","cannon","study","dance","folk","helena","vw","mice","opera","plane","eat","covid","tram","yacht","prison","tunnel","oracle","HS2","door","bats","dot","mound","stone","ajax","rwanda","bed","thames","scampton","hammer","robin","caz","rails","nimrod","space","public","npfit","gbr",
+  // Sheffield page
+  "newton","xmas","venue","boss","agency","cllr","amey","loo","over","pay","tree"]);
 
 async function totals(env) {
   const { results } = await env.DB.prepare("SELECT k, n FROM votes WHERE n > 0").all();
@@ -33,12 +35,15 @@ export default {
       await env.DB.prepare("INSERT INTO votes (k, n) VALUES (?1, MAX(0, ?2)) ON CONFLICT (k) DO UPDATE SET n = MAX(0, n + ?2)").bind(b.k, b.d).run();
       return json(await totals(env));
     }
+    const city = url.pathname.toLowerCase().startsWith("/sheffield");
+    if (city && url.pathname !== "/sheffield") return Response.redirect(url.origin + "/sheffield", 302);
     const res = await env.ASSETS.fetch(req);
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
     // Link previews need full addresses, so fill in whatever address the site is on.
+    const page = url.origin + (city ? "/sheffield" : "/"), pic = url.origin + (city ? "/preview-sheffield.png" : "/preview.png");
     return new HTMLRewriter()
-      .on('meta[property="og:image"]', { element(e) { e.setAttribute("content", url.origin + "/preview.png"); } })
-      .on("head", { element(e) { e.append(`<link rel="canonical" href="${url.origin}/"><meta property="og:url" content="${url.origin}/"><meta name="twitter:image" content="${url.origin}/preview.png">`, { html: true }); } })
+      .on('meta[property="og:image"]', { element(e) { e.setAttribute("content", pic); } })
+      .on("head", { element(e) { e.append(`<link rel="canonical" href="${page}"><meta property="og:url" content="${page}"><meta name="twitter:image" content="${pic}">`, { html: true }); } })
       .transform(res);
   },
 };
