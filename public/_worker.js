@@ -1,6 +1,6 @@
 // Serves the page and keeps one number per item: how many people called it the worst value.
 // Nothing about the voter is stored.
-const KEYS = new Set(["north","banksy","study","dance","folk","helena","vw","mice","opera","plane","covid","tram","yacht","prison","tunnel","HS2","door","bats","dot","stone","ajax","rwanda","bed","thames","scampton","hammer","caz","nimrod","space","npfit","gbr","garden","fire","lectern","dartmoor","admin","chagos",
+const KEYS = new Set(["north","banksy","study","dance","folk","helena","vw","mice","opera","plane","covid","tram","yacht","prison","tunnel","HS2","door","bats","dot","stone","ajax","rwanda","bed","thames","scampton","hammer","caz","nimrod","space","npfit","gbr","garden","fire","lectern","dartmoor","admin","chagos","poland","gowns","photos",
   // Sheffield page
   "newton","xmas","venue","boss","agency","cllr","amey","loo","over","pay","tree"]);
 
