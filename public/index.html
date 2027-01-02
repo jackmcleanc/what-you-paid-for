@@ -39,19 +39,18 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
  <svg class="b" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bk)"/></svg>
  <form id="f" class="card">
   <h1>What did your tax actually buy?</h1>
-  <p>Four quick questions. We’ll work out how much tax you pay, then find something the government spent it on.</p>
+  <p>Three quick questions. We’ll work out how much tax you pay, then find something the government spent it on.</p>
   <div class="g">
-   <label for="sal">Your pay before tax<small>£ a year</small><input id="sal" type="number" inputmode="numeric" min="0" max="100000000" step="any" required placeholder="e.g. 32000"></label>
+   <label class="w" for="sal">Household income before tax<small>£ a year. Leave out benefits and State Pension</small><input id="sal" type="number" inputmode="numeric" min="0" max="100000000" step="any" required placeholder="e.g. 32000"></label>
    <label for="age">Your age<small>For your NHS cost</small><input id="age" type="number" inputmode="numeric" min="16" max="110" required placeholder="e.g. 35"></label>
-   <label for="who">Who pays the bills?<select id="who" required><option value="">Choose one</option><option value="1">Just me</option><option value="2">Me and my partner</option></select></label>
    <label for="ctb"><span id="ctn">Council tax band</span><select id="ctb"></select></label>
-   <label for="sal2" id="sal2l" hidden>Partner’s pay before tax<small>£ a year, 0 if none</small><input id="sal2" type="number" inputmode="numeric" min="0" max="100000000" step="any" placeholder="e.g. 28000"></label>
    <label for="ct" id="ctl" hidden>Your bill<small>£ a year for your home</small><input id="ct" type="number" inputmode="numeric" min="0" step="any" placeholder="e.g. 1868"></label>
    <label class="ck w" for="one" id="onel" hidden><input id="one" type="checkbox">I get 25% off for living alone</label>
    <label class="ck w" for="pen" id="penl" hidden><input id="pen" type="checkbox" checked><span id="pent">I get the full new State Pension</span></label>
   </div>
   <p id="as"></p>
   <details id="more"><summary>Change any of that</summary><div class="g">
+   <label class="w" for="who">Who earns it<select id="who"><option value="1">One adult, no partner</option><option value="2">A couple, earning about the same</option><option value="3">A couple, but only one earns</option></select></label>
    <label for="loc">Where you live<select id="loc"><option value="e">England</option><option value="s">Scotland</option><option value="w">Wales</option><option value="n">Northern Ireland</option></select></label>
    <label for="job">How you’re paid<select id="job"><option value="e">Employed</option><option value="s">Self-employed</option></select></label>
    <label for="kids">Children at home<select id="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
@@ -122,7 +121,7 @@ label input,label select{width:100%;border:1.5px solid var(--soft);background:va
 <div><h3>What you get back</h3><p>Your NHS cost is our estimate from your age: about £2,000 a year until 45, rising to £13,000 by 85. The two ends come from <a href="https://obr.uk/frs/fiscal-risks-and-sustainability-september-2024/">the OBR</a> and the shape between from <a href="https://ifs.org.uk/publications/inevitable-trade-offs-ahead-long-run-public-spending-pressures">the IFS</a>. Each child costs £2,000 for health, Child Benefit, and <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-funding-statistics/data-guidance">£8,580</a> if at state school. State Pension is £12,548. Your real use could be far higher or lower.</p></div>
 <div><h3>Defence, roads, police and the rest</h3><p>We take off £7,715 for each adult. That is the <a href="https://www.icaew.com/insights/viewpoints-on-the-news/2026/jul-2026/chart-of-the-week-tax-and-spending-by-age">average per person</a> for everything outside health, welfare and education. The item on your receipt comes out of spending like this too, so there is a little overlap.</p></div>
 <div><h3>What is left out</h3><p>Your children’s share of defence and roads, interest on the national debt, funded childcare and social care. On the other side, we don’t count your employer’s National Insurance or tax paid by companies.</p></div>
-<div><h3>Couples</h3><p>Income tax and National Insurance are worked out separately for each of you, then added up. We assume your partner is your age, employed and pays the same share into a pension.</p></div>
+<div><h3>Couples</h3><p>Income tax and National Insurance are worked out separately for each person, so £60,000 earned by one person is taxed more than £60,000 earned by two. We count your household income as one person’s unless you change that. For a couple who both earn, we split it in half. We assume your partner is your age, employed and pays the same share into a pension.</p></div>
 <div><h3>Why there is no fish disco</h3><p>Hinkley Point C’s £700m of fish protection, including a £50m acoustic deterrent, is <a href="https://www.edfenergy.com/energy/nuclear-new-build-projects/hinkley-point-c/removal-hinkley-point-cs-acoustic-fish-deterrent-system">EDF’s project</a>, not a government purchase. You did not pay for it through your taxes.</p></div>
 </div></details></section>
 </div></main>
@@ -258,7 +257,7 @@ const CT={e:[2392,1868],w:[2283,2029],s:[1653,1469],n:[0,1239]},NINTHS={A:6,B:7,
 function ctax(){const b=$('ctb').value,l=$('loc').value;if(b==='no')return 0;if(b==='own')return v('ct');if(!NINTHS[b])return CT[l][1];
  return CT[l][0]*(l==='s'&&SCOT[b]||NINTHS[b]/9)*(!$('onel').hidden&&$('one').checked?.75:1)}
 
-const F=['sal','age','who','sal2','loc','ctb','ct','one','job','kids','sch','pen','ben','pp','cig','oth','name'];
+const F=['sal','age','who','loc','ctb','ct','one','job','kids','sch','pen','ben','pp','cig','oth','name'];
 let ord=D.map((_,i)=>i),lim=9,cur=0,shown=false,R=null,pot=0;
 const v=i=>Math.max(0,parseFloat($(i).value)||0);
 const get=x=>{const n=pot/x.c;return{q:x.f(n),o:x.i&&x.f(n)==='1'?n>=1&&x.i1||x.i:x.one&&n>=1?x.one:x.o}};
@@ -268,14 +267,14 @@ const who=()=>$('name').value.trim();
 function fields(){
  const k=+$('kids').value,s=$('sch'),old=s.options.length?+s.value:k;$('schl').hidden=!k;
  if(s.options.length!==k+1){s.innerHTML=Array.from({length:k+1},(_,i)=>`<option>${i}</option>`).join('');s.value=s.dataset.t?Math.min(old,k):k}
- const two=$('who').value==='2';$('sal2l').hidden=!two;$('sal2').required=two;
+ const w=$('who').value||($('who').value='1'),two=w!=='1';
  $('pent').textContent=two?'We each get the full new State Pension':'I get the full new State Pension';$('penl').hidden=v('age')<66;
  const l=$('loc').value,c=$('ctb');if(c.dataset.l!==l){const old=c.value,B=l==='n'?[]:[...(l==='w'?'ABCDEFGHI':'ABCDEFGH')];c.innerHTML='<option value="">Not sure</option>'+B.map(b=>`<option value="${b}">Band ${b}</option>`).join('')+'<option value="own">I know my bill</option><option value="no">I don’t pay it</option>';c.value=[...c.options].some(o=>o.value===old)?old:'';c.dataset.l=l;$('ctn').textContent=l==='n'?'Your rates':'Council tax band'}
  const own=c.value==='own';$('ctl').hidden=!own;$('ct').required=own;$('onel').hidden=!(NINTHS[c.value]&&$('who').value==='1');
- $('as').textContent=`We’re assuming you live in ${$('loc').selectedOptions[0].text}, are ${$('job').value==='s'?'self-employed':'employed'}, have ${k?k+(k>1?' children':' child'):'no children'}, get ${v('ben')?gbp(v('ben'))+' in':'no'} benefits and pay ${v('pp')}% into a pension.`}
+ $('as').textContent=`We’re assuming ${w==='1'?'one person earns all of that':w==='2'?'two of you earn half of that each':'one of the two of you earns all of that'}, and that you live in ${$('loc').selectedOptions[0].text}, are ${$('job').value==='s'?'self-employed':'employed'}, have ${k?k+(k>1?' children':' child'):'no children'}, get ${v('ben')?gbp(v('ben'))+' in':'no'} benefits and pay ${v('pp')}% into a pension.`}
 function pick(){const a=D.map((_,i)=>i).filter(i=>i!==cur&&nice(D[i])),b=a.length?a:D.map((_,i)=>i).filter(i=>i!==cur&&D[i].k!==LAST);cur=b[Math.floor(Math.random()*b.length)]}
 function work(){
- const age=v('age');R=calc({age,pay:$('who').value==='2'?[v('sal'),v('sal2')]:[v('sal')],self:$('job').value==='s',scot:$('loc').value==='s',kids:+$('kids').value,sch:+$('sch').value||0,pen:age>=66&&$('pen').checked,ct:ctax(),ben:v('ben'),pp:Math.min(100,v('pp')),cig:v('cig'),oth:v('oth')});
+ const age=v('age');R=calc({age,pay:{1:[v('sal')],2:[v('sal')/2,v('sal')/2],3:[v('sal'),0]}[$('who').value],self:$('job').value==='s',scot:$('loc').value==='s',kids:+$('kids').value,sch:+$('sch').value||0,pen:age>=66&&$('pen').checked,ct:ctax(),ben:v('ben'),pp:Math.min(100,v('pp')),cig:v('cig'),oth:v('oth')});
  pot=R.tax}
 function draw(){
  const none=pot<1,g=none?{q:'nothing',o:'at all'}:get(D[cur]),us=R.n>1?'your household':'you',pen=n=>Math.round(n*100)/100,p=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -346,7 +345,7 @@ $('shut').onclick=()=>$('box').close();$('box').onclick=e=>{if(e.target===$('box
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(said()+' '+LINK)}catch{ok=0}$('copy').textContent=ok?'Copied':'Copy blocked'};
 function start(s){
  if(s?.f){for(const i of F){if(i==='sch'||i==='ctb')fields();if(i in s.f)$(i).type==='checkbox'?$(i).checked=s.f[i]:$(i).value=s.f[i]}if(s.t)$('sch').dataset.t=1}
- fields();if(s?.shown&&['sal','age','who'].every(i=>$(i).value)){if(s.ord?.length===D.length)ord=s.ord;lim=s.lim||9;work();cur=D[s.cur]?s.cur:0;show(true)}}
+ fields();if(s?.shown&&['sal','age'].every(i=>$(i).value)){if(s.ord?.length===D.length)ord=s.ord;lim=s.lim||9;work();cur=D[s.cur]?s.cur:0;show(true)}}
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
